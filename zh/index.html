@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WhichOne - 把选择交给一点点好运气</title>
   <meta name="description" content="WhichOne 是一款帮助用户完成日常轻量决策的 iPhone / iPad 应用。通过单人小游戏、内置生活场景和多人派对玩法，让吃什么、去哪儿、做什么、谁先来这类小选择变得轻松有趣。" />
+  <link rel="canonical" href="https://www.moodgarden.cn/whichone/" />
   <style>
     :root {
       --ink: #171717;
@@ -1455,6 +1456,7 @@
         <span>WhichOne</span>
       </a>
       <div class="links">
+        <a href="/">公司官网</a>
         <a href="#origin">总览</a>
         <a href="#design">黑猫 IP</a>
         <a href="#scenes">选项</a>
@@ -1603,18 +1605,20 @@
     <section class="section" id="notes">
       <div class="notes" data-reveal>
         <div><div class="eyebrow">Product Notes</div><h2>一些边界说明。</h2><p class="body-copy">WhichOne 的定位是日常轻量决策和多人互动，不用于高风险专业判断。</p></div>
-        <div class="note-list"><p><strong>用途边界：</strong>适合吃什么、去哪儿、做什么、谁先来、如何分组等低风险场景；不用于金融、医疗、法律等专业决策。</p><p><strong>随机与娱乐：</strong>应用不承诺预测未来，不包含真钱下注、现金奖励或博彩机制。</p><p><strong>数据与内购：</strong>用户选项、最近选择和历史记录主要保存在设备本地；可选内购用于移除广告。</p><div class="legal-links" aria-label="法律与隐私链接"><a class="legal-link" href="https://mrreality.github.io/WhichOneSupport/whichone_privacy_policy_global.html" target="_blank" rel="noopener noreferrer">隐私协议</a><a class="legal-link" href="https://mrreality.github.io/WhichOneSupport/whichone_terms_global.html" target="_blank" rel="noopener noreferrer">使用条款</a></div></div>
+        <div class="note-list"><p><strong>用途边界：</strong>适合吃什么、去哪儿、做什么、谁先来、如何分组等低风险场景；不用于金融、医疗、法律等专业决策。</p><p><strong>随机与娱乐：</strong>应用不承诺预测未来，不包含真钱下注、现金奖励或博彩机制。</p><p><strong>数据与内购：</strong>用户选项、最近选择和历史记录主要保存在设备本地；可选内购用于移除广告。</p><div class="legal-links" aria-label="法律与隐私链接"><a class="legal-link" href="/privacy-policy.html">隐私政策</a><a class="legal-link" href="mailto:liuruzheng@moodgarden.cn">联系邮箱</a></div></div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p><strong>WhichOne</strong> - 把选择交给一点点好运气。Developer: <strong>MixReality</strong>.</p>
+    <p><strong>选啥（WhichOne）</strong> - 把选择交给一点点好运气。由 <strong>北京一刻充沛科技有限公司</strong> 设计、开发和运营。</p>
     <p>
-      本页面用于介绍应用功能、设计与使用场景，不替代 App Store 元数据、隐私政策或应用内正式说明。
-      <a href="https://mrreality.github.io/WhichOneSupport/whichone_privacy_policy_global.html" target="_blank" rel="noopener noreferrer">隐私协议</a>
+      公司地址：北京市北京经济技术开发区荣京东街3号1幢3层301-321室。 
+      <a href="/">公司官网</a>
       ·
-      <a href="https://mrreality.github.io/WhichOneSupport/whichone_terms_global.html" target="_blank" rel="noopener noreferrer">使用条款</a>
+      <a href="/privacy-policy.html">隐私政策</a>
+      ·
+      <a href="mailto:liuruzheng@moodgarden.cn">liuruzheng@moodgarden.cn</a>
     </p>
   </footer>
 
@@ -1623,7 +1627,9 @@
     const backTop = document.querySelector(".back-top");
     const navLinks = Array.from(document.querySelectorAll(".links a"));
     const sections = navLinks
-      .map((link) => document.querySelector(link.getAttribute("href")))
+      .map((link) => link.getAttribute("href"))
+      .filter((href) => href && href.startsWith("#"))
+      .map((href) => document.querySelector(href))
       .filter(Boolean);
 
     const setActiveLink = (id) => {

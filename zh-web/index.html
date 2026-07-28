@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="北京一刻充沛科技有限公司官方网站" />
+  <link rel="canonical" href="https://www.moodgarden.cn/" />
+  <title>北京一刻充沛科技有限公司</title>
+
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --border: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: min(960px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 72px 0 56px;
+      background: linear-gradient(135deg, #eff6ff, #ffffff);
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.25;
+    }
+
+    .en-name {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .tagline {
+      max-width: 700px;
+      margin-top: 28px;
+      color: #374151;
+      font-size: 18px;
+    }
+
+    main { padding: 48px 0 72px; }
+
+    .card {
+      margin-bottom: 24px;
+      padding: 32px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.04);
+    }
+
+    h2 {
+      margin-top: 0;
+      margin-bottom: 16px;
+      font-size: 24px;
+    }
+
+    .info-list {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 12px 20px;
+      margin: 0;
+    }
+
+    .info-list dt { color: var(--muted); }
+    .info-list dd {
+      margin: 0;
+      word-break: break-word;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .product-point {
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f9fafb;
+    }
+
+    .product-point h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    .product-point p { color: var(--muted); }
+
+    .product-link {
+      display: inline-block;
+      margin-top: 24px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .product-link:hover {
+      color: #fff;
+      text-decoration: none;
+      background: #1d4ed8;
+    }
+
+    footer {
+      padding: 28px 0;
+      color: var(--muted);
+      text-align: center;
+      border-top: 1px solid var(--border);
+      background: #fff;
+      font-size: 14px;
+    }
+
+    @media (max-width: 640px) {
+      header { padding: 52px 0 40px; }
+      main { padding: 32px 0 48px; }
+      .card { padding: 24px; }
+      .info-list { grid-template-columns: 1fr; gap: 4px; }
+      .info-list dd { margin-bottom: 12px; }
+      .product-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>北京一刻充沛科技有限公司</h1>
+      <div class="en-name">Beijing Quick Energy Technology Co., Ltd</div>
+      <p class="tagline">
+        moodgarden.cn 是北京一刻充沛科技有限公司的官方网站。moodgarden 意为“梦想的花园”，
+        与“一刻充沛”一样，承载着积极、充满活力的产品理念。我们专注于移动应用、互联网产品及软件技术服务，
+        为用户提供简洁、可靠且具有良好体验的数字化产品。
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>关于我们</h2>
+      <p>
+        北京一刻充沛科技有限公司是一家专注于软件产品研发与互联网应用服务的科技企业。
+        我们致力于移动应用、数字化工具及相关软件产品的设计、开发与运营，
+        持续为用户提供稳定、便捷且富有创造力的产品体验。
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>业务范围</h2>
+      <p>
+        公司主要开展移动应用开发、软件技术服务、互联网产品设计与运营，
+        并为相关业务提供技术支持与产品解决方案。
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>产品：选啥（WhichOne）</h2>
+      <p>
+        选啥（WhichOne）是由北京一刻充沛科技有限公司设计、开发和运营的移动应用产品，
+        面向中国大陆市场提供数字化产品体验与相关用户支持。
+      </p>
+      <p>
+        产品相关的隐私说明、反馈与支持请求，均可通过本网站公布的联系邮箱与我们取得联系。
+      </p>
+      <div class="product-grid">
+        <article class="product-point">
+          <h3>日常轻量决策</h3>
+          <p>帮助用户处理吃什么、去哪儿、做什么等低风险日常选择。</p>
+        </article>
+        <article class="product-point">
+          <h3>单人和多人模式</h3>
+          <p>支持个人决策，也支持朋友聚会时的抽人、分组和互动玩法。</p>
+        </article>
+        <article class="product-point">
+          <h3>iPhone 与 iPad</h3>
+          <p>产品面向 Apple 平台开发，并持续完善功能、性能与用户体验。</p>
+        </article>
+      </div>
+      <a class="product-link" href="/whichone/">查看选啥（WhichOne）产品介绍</a>
+    </section>
+
+    <section class="card">
+      <h2>公司信息</h2>
+      <dl class="info-list">
+        <dt>企业中文名称</dt>
+        <dd>北京一刻充沛科技有限公司</dd>
+
+        <dt>企业英文名称</dt>
+        <dd>Beijing Quick Energy Technology Co., Ltd</dd>
+
+        <dt>公司地址</dt>
+        <dd>北京市北京经济技术开发区荣京东街3号1幢3层301-321室</dd>
+
+        <dt>官方网站</dt>
+        <dd><a href="https://www.moodgarden.cn/">https://www.moodgarden.cn/</a></dd>
+
+        <dt>域名关系</dt>
+        <dd>moodgarden.cn 由北京一刻充沛科技有限公司用于发布公司及产品信息；moodgarden 意为“梦想的花园”。</dd>
+
+        <dt>联系邮箱</dt>
+        <dd><a href="mailto:liuruzheng@moodgarden.cn">liuruzheng@moodgarden.cn</a></dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>隐私与联系</h2>
+      <p>如需了解我们的隐私政策、产品信息或商务合作事宜，请通过联系邮箱与我们取得联系。</p>
+      <p><a href="privacy-policy.html">隐私政策</a></p>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> 北京一刻充沛科技有限公司. All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
