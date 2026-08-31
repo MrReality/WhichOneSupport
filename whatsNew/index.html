@@ -1,0 +1,1218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff6db">
+  <meta name="description" content="WhichOne Smart Pick — an Apple-native decision companion built for iOS 27, Apple Intelligence, Apple Maps, WeatherKit, Speech, and Apple Watch.">
+  <title>WhichOne — Smart Pick for iOS 27</title>
+  <style>
+    :root {
+      --ink: #171717;
+      --ink-soft: #2b2925;
+      --paper: #fff6db;
+      --paper-strong: #ffefbd;
+      --white: #fffdf6;
+      --yellow: #ffd84d;
+      --coral: #fa8569;
+      --green: #c7d58c;
+      --pink: #f6afb8;
+      --olive: #786f4d;
+      --muted: #665f4c;
+      --line: rgba(23, 23, 23, 0.13);
+      --max: 1240px;
+      --radius-sm: 16px;
+      --radius-md: 28px;
+      --radius-lg: 48px;
+      --shadow: 0 28px 70px rgba(23, 23, 23, 0.13);
+      --display: clamp(58px, 8.2vw, 118px);
+      --section: clamp(40px, 5.2vw, 74px);
+      --card: clamp(25px, 2.5vw, 36px);
+      --body: clamp(17px, 1.6vw, 21px);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body.is-modal-open { overflow: hidden; }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a { color: inherit; }
+
+    button,
+    a { -webkit-tap-highlight-color: transparent; }
+
+    button { font: inherit; }
+
+    :focus-visible {
+      outline: 4px solid var(--coral);
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 100;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: var(--white);
+      font-weight: 800;
+      transform: translateY(-150%);
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    .progress {
+      position: fixed;
+      inset: 0 auto auto 0;
+      z-index: 60;
+      width: 100%;
+      height: 4px;
+      background: var(--coral);
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 246, 219, 0.88);
+      -webkit-backdrop-filter: blur(20px) saturate(1.2);
+      backdrop-filter: blur(20px) saturate(1.2);
+    }
+
+    .nav-inner {
+      width: min(var(--max), calc(100% - 40px));
+      min-height: 74px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 22px;
+      font-weight: 950;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      box-shadow: 0 10px 24px rgba(23, 23, 23, 0.15);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 14px;
+      font-weight: 850;
+    }
+
+    .nav-links a {
+      padding: 9px 12px;
+      border-radius: 12px;
+      color: var(--ink-soft);
+      text-decoration: none;
+      transition: background-color 160ms ease, transform 160ms ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.is-active {
+      background: var(--yellow);
+      transform: translateY(-1px);
+    }
+
+    .nav-cta {
+      padding: 10px 16px !important;
+      background: var(--ink) !important;
+      color: var(--white) !important;
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      padding: 48px 0 96px;
+    }
+
+    .hero-panel {
+      min-height: 780px;
+      padding: clamp(28px, 5vw, 76px);
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(390px, 0.72fr);
+      align-items: center;
+      gap: clamp(34px, 6vw, 86px);
+      overflow: hidden;
+      border: 1px solid rgba(23, 23, 23, 0.09);
+      border-radius: var(--radius-lg);
+      background: var(--yellow);
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: #65531c;
+      font-size: 13px;
+      font-weight: 950;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p { margin-top: 0; }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 0.98;
+      letter-spacing: -0.055em;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin-bottom: 26px;
+      font-size: var(--display);
+      font-weight: 950;
+    }
+
+    h2 {
+      max-width: 930px;
+      margin-bottom: 24px;
+      font-size: var(--section);
+      font-weight: 950;
+    }
+
+    h3 {
+      margin-bottom: 14px;
+      font-size: var(--card);
+      font-weight: 930;
+    }
+
+    .hero-copy {
+      max-width: 710px;
+      margin-bottom: 28px;
+      color: #3c351f;
+      font-size: var(--body);
+      font-weight: 650;
+      line-height: 1.62;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .pill {
+      padding: 9px 13px;
+      border: 1px solid rgba(23, 23, 23, 0.13);
+      border-radius: 999px;
+      background: rgba(255, 253, 246, 0.72);
+      color: var(--ink-soft);
+      font-size: 14px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 620px;
+      display: grid;
+      place-items: center;
+    }
+
+    .phone-shot {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 410px);
+      padding: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 50px;
+      background: var(--white);
+      box-shadow: 0 36px 76px rgba(23, 23, 23, 0.25);
+      transform: rotate(2deg);
+    }
+
+    .phone-shot button,
+    .screenshot-button,
+    .watch-shot {
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+    }
+
+    .phone-shot img {
+      width: 100%;
+      border-radius: 42px;
+    }
+
+    .hero-watch {
+      position: absolute;
+      z-index: 3;
+      left: -36px;
+      bottom: 34px;
+      width: 180px;
+      padding: 7px;
+      border-radius: 36px;
+      background: var(--ink);
+      box-shadow: 0 24px 54px rgba(23, 23, 23, 0.31);
+      transform: rotate(-7deg);
+    }
+
+    .hero-watch img { border-radius: 29px; }
+
+    .hero-caption {
+      position: absolute;
+      right: -6px;
+      bottom: 8px;
+      z-index: 4;
+      max-width: 220px;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: var(--ink);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 820;
+      line-height: 1.35;
+      box-shadow: 0 14px 34px rgba(23, 23, 23, 0.24);
+    }
+
+    .section {
+      padding: 112px 0;
+    }
+
+    .section-intro {
+      max-width: 820px;
+      margin-bottom: 54px;
+    }
+
+    .section-copy {
+      max-width: 790px;
+      color: var(--muted);
+      font-size: var(--body);
+      font-weight: 580;
+      line-height: 1.7;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .story-card {
+      min-height: 320px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      background: #22211f;
+      color: var(--white);
+    }
+
+    .story-card:nth-child(1) { border-top: 8px solid var(--coral); }
+    .story-card:nth-child(2) { border-top: 8px solid var(--green); }
+    .story-card:nth-child(3) { border-top: 8px solid var(--pink); }
+    .story-card:nth-child(4) { border-top: 8px solid var(--yellow); }
+
+    .story-number {
+      margin-bottom: auto;
+      color: var(--yellow);
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+    }
+
+    .story-card h3 {
+      color: var(--white);
+      font-size: 29px;
+      letter-spacing: -0.04em;
+    }
+
+    .story-card p {
+      margin-bottom: 0;
+      color: rgba(255, 253, 246, 0.69);
+      font-size: 16px;
+      font-weight: 580;
+      line-height: 1.58;
+    }
+
+    .dark-band {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .dark-band h2,
+    .dark-band h3 { color: var(--white); }
+
+    .dark-band .eyebrow { color: var(--yellow); }
+
+    .dark-band .section-copy { color: rgba(255, 253, 246, 0.68); }
+
+    .native-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .native-card {
+      grid-column: span 4;
+      min-height: 260px;
+      padding: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.055);
+    }
+
+    .native-card.wide { grid-column: span 6; }
+
+    .native-label {
+      display: inline-block;
+      margin-bottom: 52px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: var(--yellow);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .native-card p {
+      margin-bottom: 0;
+      color: rgba(255, 253, 246, 0.66);
+      font-size: 16px;
+      font-weight: 570;
+      line-height: 1.62;
+    }
+
+    .proof {
+      display: grid;
+      grid-template-columns: minmax(330px, 0.82fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(40px, 7vw, 104px);
+    }
+
+    .proof-visual {
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: var(--green);
+      box-shadow: var(--shadow);
+    }
+
+    .proof-visual img { border-radius: 34px; }
+
+    .proof-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .proof-item {
+      padding: 22px 24px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 253, 246, 0.64);
+    }
+
+    .proof-item strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .proof-item span {
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 570;
+    }
+
+    .watch-band {
+      background: var(--coral);
+    }
+
+    .watch-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+      align-items: end;
+      gap: clamp(34px, 6vw, 88px);
+    }
+
+    .watch-copy {
+      padding-bottom: 28px;
+    }
+
+    .watch-copy .section-copy { color: #4a302a; }
+
+    .watch-note {
+      margin-top: 28px;
+      padding: 19px 21px;
+      border: 1px solid rgba(23, 23, 23, 0.12);
+      border-radius: 18px;
+      background: rgba(255, 246, 219, 0.58);
+      color: #3b2925;
+      font-size: 15px;
+      font-weight: 720;
+    }
+
+    .watch-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: end;
+      gap: 12px;
+    }
+
+    .watch-shot {
+      padding: 6px;
+      border-radius: 28px;
+      background: var(--ink);
+      box-shadow: 0 25px 60px rgba(23, 23, 23, 0.23);
+      transition: transform 180ms ease;
+    }
+
+    .watch-shot:hover { transform: translateY(-8px); }
+
+    .watch-shot:nth-child(2) { transform: translateY(-30px); }
+    .watch-shot:nth-child(2):hover { transform: translateY(-38px); }
+
+    .watch-shot img { border-radius: 22px; }
+
+    .plus-layout {
+      display: grid;
+      grid-template-columns: minmax(340px, 0.8fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(44px, 8vw, 112px);
+    }
+
+    .plus-crop {
+      height: 610px;
+      padding: 9px;
+      overflow: hidden;
+      border-radius: 50px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .plus-crop img {
+      width: 100%;
+      border-radius: 42px;
+    }
+
+    .plus-benefits {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 34px;
+    }
+
+    .plus-benefit {
+      min-height: 118px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--white);
+    }
+
+    .plus-benefit strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 17px;
+    }
+
+    .plus-benefit span {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 570;
+      line-height: 1.45;
+    }
+
+    .editorial-card {
+      padding: clamp(34px, 6vw, 76px);
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      align-items: center;
+      gap: 56px;
+      border-radius: var(--radius-lg);
+      background: var(--pink);
+    }
+
+    .editorial-card img {
+      width: 100%;
+      border-radius: 24px;
+      box-shadow: 0 22px 55px rgba(23, 23, 23, 0.15);
+    }
+
+    .editorial-points {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .editorial-point {
+      padding: 18px;
+      border: 1px solid rgba(23, 23, 23, 0.12);
+      border-radius: 16px;
+      background: rgba(255, 253, 246, 0.56);
+      font-size: 15px;
+      font-weight: 750;
+      line-height: 1.45;
+    }
+
+    .footer {
+      padding: 84px 0 40px;
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 30px;
+      padding-bottom: 54px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer h2 {
+      max-width: 850px;
+      margin: 0;
+      color: var(--white);
+    }
+
+    .app-store-link {
+      flex: 0 0 auto;
+      padding: 16px 22px;
+      border-radius: 16px;
+      background: var(--yellow);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 900;
+      transition: transform 160ms ease;
+    }
+
+    .app-store-link:hover { transform: translateY(-3px); }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: rgba(255, 253, 246, 0.62);
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a { color: inherit; }
+
+    .top-button {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 45;
+      padding: 11px 15px;
+      border: 1px solid rgba(255, 255, 255, 0.17);
+      border-radius: 14px;
+      background: var(--ink);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 850;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 160ms ease, transform 160ms ease;
+      box-shadow: 0 14px 34px rgba(23, 23, 23, 0.22);
+    }
+
+    .top-button.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 560ms ease, transform 560ms cubic-bezier(.2,.7,.2,1);
+    }
+
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    dialog {
+      width: min(94vw, 900px);
+      max-height: 92vh;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      border-radius: 28px;
+      background: var(--ink);
+      box-shadow: 0 40px 110px rgba(0, 0, 0, 0.48);
+    }
+
+    dialog::backdrop {
+      background: rgba(17, 17, 17, 0.78);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+
+    .dialog-frame {
+      position: relative;
+      max-height: 92vh;
+      overflow: auto;
+    }
+
+    .dialog-frame img {
+      width: 100%;
+      height: auto;
+    }
+
+    .dialog-close {
+      position: sticky;
+      top: 14px;
+      left: calc(100% - 78px);
+      z-index: 2;
+      width: 58px;
+      height: 42px;
+      margin: 14px 14px -56px 0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      background: rgba(23, 23, 23, 0.82);
+      color: var(--white);
+      font-weight: 850;
+      cursor: pointer;
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+
+    @media (max-width: 1080px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+
+      .hero-panel {
+        grid-template-columns: minmax(0, 0.95fr) minmax(320px, 0.65fr);
+        min-height: 700px;
+      }
+
+      .hero-watch { left: -8px; width: 148px; }
+
+      .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+      .native-card { grid-column: span 6; }
+
+      .native-card:last-child { grid-column: span 12; }
+
+      .proof,
+      .watch-layout,
+      .plus-layout,
+      .editorial-card {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      html { scroll-padding-top: 76px; }
+
+      .nav-inner {
+        width: min(100% - 28px, var(--max));
+        min-height: 66px;
+      }
+
+      .brand { font-size: 19px; }
+      .brand img { width: 38px; height: 38px; }
+      .nav-cta { padding: 9px 12px !important; font-size: 12px; }
+
+      .wrap { width: min(100% - 28px, var(--max)); }
+
+      .hero { padding: 18px 0 68px; }
+
+      .hero-panel {
+        min-height: auto;
+        padding: 34px 20px 42px;
+        grid-template-columns: 1fr;
+        gap: 34px;
+        border-radius: 30px;
+      }
+
+      h1 { font-size: clamp(53px, 16vw, 78px); }
+      h2 { font-size: clamp(39px, 12vw, 59px); }
+
+      .hero-copy { font-size: 17px; }
+
+      .hero-visual {
+        min-height: 560px;
+        padding-inline: 12px;
+      }
+
+      .phone-shot { width: min(100%, 330px); border-radius: 42px; }
+      .phone-shot img { border-radius: 35px; }
+      .hero-watch { left: 0; bottom: 22px; width: 132px; border-radius: 27px; }
+      .hero-watch img { border-radius: 21px; }
+
+      .hero-caption {
+        right: 0;
+        bottom: -8px;
+        max-width: 190px;
+      }
+
+      .section { padding: 78px 0; }
+      .section-intro { margin-bottom: 36px; }
+      .section-copy { font-size: 17px; }
+
+      .story-grid,
+      .proof,
+      .watch-layout,
+      .plus-layout,
+      .editorial-card {
+        grid-template-columns: 1fr;
+      }
+
+      .story-card { min-height: 260px; }
+
+      .native-grid { grid-template-columns: 1fr; }
+      .native-card,
+      .native-card.wide,
+      .native-card:last-child { grid-column: auto; }
+      .native-card { min-height: 240px; }
+
+      .proof-visual {
+        max-width: 430px;
+        margin: 0 auto;
+      }
+
+      .watch-copy { padding-bottom: 0; }
+
+      .watch-gallery {
+        gap: 7px;
+      }
+
+      .watch-shot,
+      .watch-shot img { border-radius: 18px; }
+      .watch-shot:nth-child(2) { transform: translateY(-18px); }
+      .watch-shot:nth-child(2):hover { transform: translateY(-24px); }
+
+      .plus-crop {
+        width: min(100%, 410px);
+        height: 520px;
+        margin: 0 auto;
+        border-radius: 42px;
+      }
+
+      .plus-crop img { border-radius: 34px; }
+
+      .plus-benefits,
+      .editorial-points { grid-template-columns: 1fr; }
+
+      .editorial-card { gap: 34px; border-radius: 30px; }
+
+      .footer-top,
+      .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer h2 { font-size: 44px; }
+    }
+
+    @media (max-width: 420px) {
+      .brand span { display: none; }
+      .hero-visual { min-height: 520px; }
+      .hero-watch { width: 118px; }
+      .hero-caption { max-width: 164px; font-size: 12px; }
+      .story-grid { grid-template-columns: 1fr; }
+      .story-card { min-height: 244px; }
+      .watch-gallery { margin-inline: -5px; }
+      .plus-crop { height: 470px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      [data-reveal] { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="WhichOne, back to top">
+        <img src="assets/whichone-icon.jpg" alt="">
+        <span>WhichOne</span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#story">Story</a>
+        <a href="#native">Apple-native</a>
+        <a href="#watch">Watch</a>
+        <a href="#plus">Plus</a>
+        <a class="nav-cta" href="#editorial">Why WhichOne</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-panel">
+          <div data-reveal>
+            <p class="eyebrow">App Store editorial preview · Built for iOS 27</p>
+            <h1 id="hero-title">A small decision, made brilliantly.</h1>
+            <p class="hero-copy">
+              WhichOne turns a vague question into one clear next step. Smart Pick understands people, budget, preferences, and constraints; brings in nearby places or weather only when useful; then hands the final shortlist to a playful decision game when the user still wants a little luck.
+            </p>
+            <div class="pills" aria-label="Key capabilities">
+              <span class="pill">On-device intelligence</span>
+              <span class="pill">Apple Maps</span>
+              <span class="pill">Weather-aware</span>
+              <span class="pill">Voice input</span>
+              <span class="pill">Apple Watch</span>
+            </div>
+          </div>
+
+          <div class="hero-visual" data-reveal>
+            <div class="phone-shot">
+              <button type="button" data-lightbox="assets/smart-pick-nearby.png" aria-label="Open the full Smart Pick screenshot">
+                <img src="assets/smart-pick-nearby.png" alt="Smart Pick showing verified nearby sights, a map preview, an Apple Maps action, and a handoff to a random decision game">
+              </button>
+            </div>
+            <button class="hero-watch" type="button" data-lightbox="assets/watch-menu.png" aria-label="Open the Apple Watch screenshot">
+              <img src="assets/watch-menu.png" alt="WhichOne on Apple Watch with Flip a Coin and Spin the Bottle">
+            </button>
+            <p class="hero-caption">One decision flow across iPhone and Apple Watch.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="story" aria-labelledby="story-title">
+      <div class="wrap">
+        <div class="section-intro" data-reveal>
+          <p class="eyebrow">The new WhichOne</p>
+          <h2 id="story-title">From “I don’t know” to something you can do.</h2>
+          <p class="section-copy">
+            Smart Pick does not stop at chat. It converts a natural request into a trustworthy, actionable result, then reconnects that result with the playful games people already love in WhichOne.
+          </p>
+        </div>
+
+        <div class="story-grid">
+          <article class="story-card" data-reveal>
+            <span class="story-number">01</span>
+            <h3>Say what matters.</h3>
+            <p>Type or speak naturally. The flow recognizes intent, people, budget, tastes, and hard constraints without making users fill out a form.</p>
+          </article>
+          <article class="story-card" data-reveal>
+            <span class="story-number">02</span>
+            <h3>Build a real shortlist.</h3>
+            <p>Nearby recommendations come from verified place data. Weather is introduced only when the choice genuinely depends on it.</p>
+          </article>
+          <article class="story-card" data-reveal>
+            <span class="story-number">03</span>
+            <h3>Take the next step.</h3>
+            <p>A result can open directly in Apple Maps with its real identity and coordinates, making the transition from thought to action immediate.</p>
+          </article>
+          <article class="story-card" data-reveal>
+            <span class="story-number">04</span>
+            <h3>Keep a little luck.</h3>
+            <p>If several good options remain, the shortlist becomes a WhichOne game. Intelligence narrows the field; playfulness makes the final pick.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark-band" id="native" aria-labelledby="native-title">
+      <div class="wrap">
+        <div class="section-intro" data-reveal>
+          <p class="eyebrow">Built with Apple technologies</p>
+          <h2 id="native-title">Native capabilities, shaped into one quiet experience.</h2>
+          <p class="section-copy">
+            The technology stays behind the decision. WhichOne uses the right Apple capability at the right moment, checks availability before relying on it, and keeps a complete fallback path when a device, region, or permission is unavailable.
+          </p>
+        </div>
+
+        <div class="native-grid">
+          <article class="native-card" data-reveal>
+            <span class="native-label">Foundation Models</span>
+            <h3>Structured understanding on device.</h3>
+            <p>On supported devices, Apple’s on-device model turns natural language into structured intent and constraints, then selects narrowly scoped tools instead of inventing answers.</p>
+          </article>
+          <article class="native-card" data-reveal>
+            <span class="native-label">MapKit + Core Location</span>
+            <h3>Nearby means real nearby.</h3>
+            <p>Place names, addresses, coordinates, distance, and map previews come from native evidence. A user tap opens the selected place in Apple Maps.</p>
+          </article>
+          <article class="native-card" data-reveal>
+            <span class="native-label">WeatherKit</span>
+            <h3>Context only when it helps.</h3>
+            <p>Weather becomes part of a recommendation for outdoor or weather-sensitive plans. Indoor and unrelated decisions do not trigger unnecessary requests.</p>
+          </article>
+          <article class="native-card wide" data-reveal>
+            <span class="native-label">Speech</span>
+            <h3>Voice that remains in the user’s hands.</h3>
+            <p>Device-first speech recognition fills an editable message before anything is sent. The raw audio is not added to the user’s decision history.</p>
+          </article>
+          <article class="native-card wide" data-reveal>
+            <span class="native-label">System resilience</span>
+            <h3>Useful beyond the ideal device.</h3>
+            <p>When Apple Intelligence is unavailable, deterministic routing and a native decision engine preserve the same product flow instead of presenting a dead end.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="trust" aria-labelledby="trust-title">
+      <div class="wrap proof">
+        <div class="proof-visual" data-reveal>
+          <button class="screenshot-button" type="button" data-lightbox="assets/smart-pick-nearby.png" aria-label="Open Smart Pick result screenshot">
+            <img src="assets/smart-pick-nearby.png" alt="Smart Pick result screen with nearby sights and Apple Maps navigation">
+          </button>
+        </div>
+        <div data-reveal>
+          <p class="eyebrow">Designed for trust</p>
+          <h2 id="trust-title">Helpful context without pretending to know more.</h2>
+          <p class="section-copy">
+            WhichOne separates what the user said from what native providers verified. It does not manufacture a nearby place, rating, price, opening status, or travel fact when the source cannot confirm it.
+          </p>
+          <div class="proof-list">
+            <div class="proof-item">
+              <strong>Permission-aware</strong>
+              <span>A denied location or weather request never ends the conversation.</span>
+            </div>
+            <div class="proof-item">
+              <strong>Local personal memory</strong>
+              <span>Likes, dislikes, and explicit preferences remain on device and can be removed by the user.</span>
+            </div>
+            <div class="proof-item">
+              <strong>Evidence-bound results</strong>
+              <span>Nearby cards are created only from real provider results or the user’s own words.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section watch-band" id="watch" aria-labelledby="watch-title">
+      <div class="wrap watch-layout">
+        <div class="watch-copy" data-reveal>
+          <p class="eyebrow">Apple Watch</p>
+          <h2 id="watch-title">The decision loop follows you to the wrist.</h2>
+          <p class="section-copy">
+            Flip a coin or spin the bottle with local animation and haptic feedback. The Watch experience is intentionally quick, playful, and independent enough to use in the moment.
+          </p>
+          <p class="watch-note">
+            Free users receive three plays per game each day. Plus unlocks unlimited play, while WatchConnectivity keeps entitlement state in sync and hands an upgrade moment back to iPhone when needed.
+          </p>
+        </div>
+
+        <div class="watch-gallery" aria-label="WhichOne Apple Watch screenshots" data-reveal>
+          <button class="watch-shot" type="button" data-lightbox="assets/watch-menu.png" aria-label="Open Watch game menu screenshot">
+            <img src="assets/watch-menu.png" alt="WhichOne Watch game menu">
+          </button>
+          <button class="watch-shot" type="button" data-lightbox="assets/watch-coin.png" aria-label="Open Flip a Coin screenshot">
+            <img src="assets/watch-coin.png" alt="Flip a Coin on Apple Watch with a WhichOne cat coin">
+          </button>
+          <button class="watch-shot" type="button" data-lightbox="assets/watch-bottle.png" aria-label="Open Spin the Bottle screenshot">
+            <img src="assets/watch-bottle.png" alt="Spin the Bottle on Apple Watch with the WhichOne cat bottle">
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="plus" aria-labelledby="plus-title">
+      <div class="wrap plus-layout">
+        <div class="plus-crop" data-reveal>
+          <button class="screenshot-button" type="button" data-lightbox="assets/whichone-plus.png" aria-label="Open the full WhichOne Plus screenshot">
+            <img src="assets/whichone-plus.png" alt="WhichOne Plus screen comparing free and Plus access">
+          </button>
+        </div>
+        <div data-reveal>
+          <p class="eyebrow">A sustainable product loop</p>
+          <h2 id="plus-title">Plus adds depth without hiding the first delight.</h2>
+          <p class="section-copy">
+            Every user can complete a Smart Pick and try the Watch games. Plus is for people who want WhichOne to become an everyday companion across more decisions and devices.
+          </p>
+          <div class="plus-benefits">
+            <div class="plus-benefit"><strong>Unlimited Smart Picks</strong><span>Keep refining decisions after the daily free conversation.</span></div>
+            <div class="plus-benefit"><strong>Full personal memory</strong><span>Build a more useful preference profile over time.</span></div>
+            <div class="plus-benefit"><strong>Unlimited Watch play</strong><span>Keep coin flips and bottle spins ready on the wrist.</span></div>
+            <div class="plus-benefit"><strong>No ads + premium styles</strong><span>An uninterrupted experience with every animal-head style.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="editorial" aria-labelledby="editorial-title">
+      <div class="wrap">
+        <article class="editorial-card" data-reveal>
+          <img src="assets/whichone-brand-system.png" alt="WhichOne black cat mascot and playful decision system">
+          <div>
+            <p class="eyebrow">Why WhichOne, why now</p>
+            <h2 id="editorial-title">Intelligence that still feels like a game.</h2>
+            <p class="section-copy">
+              WhichOne is a small, characterful app with a surprisingly complete Apple story. Its new Smart Pick flow combines private intelligence, real-world context, careful fallbacks, Apple Maps actions, and Watch play without losing the black-cat personality that makes choosing feel light.
+            </p>
+            <div class="editorial-points">
+              <div class="editorial-point">A clear iOS 27 use case for Apple’s on-device model and tool calling.</div>
+              <div class="editorial-point">One coherent journey from natural language to a real-world action.</div>
+              <div class="editorial-point">Eight app languages with localized decisions and nearby results.</div>
+              <div class="editorial-point">A distinctive indie identity spanning iPhone, iPad, and Apple Watch.</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <p class="eyebrow">WhichOne</p>
+          <h2>Less circling. More choosing.</h2>
+        </div>
+        <a class="app-store-link" href="https://apps.apple.com/app/id6764819891" target="_blank" rel="noreferrer">View on the App Store</a>
+      </div>
+      <div class="footer-bottom">
+        <span>App Store editorial preview · August 2026</span>
+        <div class="footer-links">
+          <a href="../whichone_privacy_policy_global.html">Privacy Policy</a>
+          <a href="../whichone_terms_global.html">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="top-button" type="button" aria-label="Back to top">Back to top</button>
+
+  <dialog id="image-dialog" aria-label="Expanded screenshot">
+    <div class="dialog-frame">
+      <button class="dialog-close" type="button">Close</button>
+      <img src="" alt="">
+    </div>
+  </dialog>
+
+  <script>
+    const progress = document.querySelector('.progress');
+    const topButton = document.querySelector('.top-button');
+    const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+    const revealItems = [...document.querySelectorAll('[data-reveal]')];
+    const dialog = document.querySelector('#image-dialog');
+    const dialogImage = dialog.querySelector('img');
+    const dialogClose = dialog.querySelector('.dialog-close');
+
+    function updateScrollUI() {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+      progress.style.transform = `scaleX(${Math.min(Math.max(ratio, 0), 1)})`;
+      topButton.classList.toggle('is-visible', window.scrollY > 720);
+    }
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealItems.forEach((item) => revealObserver.observe(item));
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+      navLinks.forEach((link) => {
+        link.classList.toggle('is-active', link.getAttribute('href') === `#${visible.target.id}`);
+      });
+    }, { rootMargin: '-30% 0px -55% 0px', threshold: [0.01, 0.2, 0.45] });
+
+    document.querySelectorAll('main section[id]').forEach((section) => sectionObserver.observe(section));
+
+    document.querySelectorAll('[data-lightbox]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const source = button.getAttribute('data-lightbox');
+        const preview = button.querySelector('img');
+        dialogImage.src = source;
+        dialogImage.alt = preview ? preview.alt : 'Expanded WhichOne screenshot';
+        dialog.showModal();
+        document.body.classList.add('is-modal-open');
+      });
+    });
+
+    function closeDialog() {
+      dialog.close();
+      document.body.classList.remove('is-modal-open');
+    }
+
+    dialogClose.addEventListener('click', closeDialog);
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) closeDialog();
+    });
+    dialog.addEventListener('close', () => document.body.classList.remove('is-modal-open'));
+
+    topButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    window.addEventListener('scroll', updateScrollUI, { passive: true });
+    window.addEventListener('resize', updateScrollUI);
+    updateScrollUI();
+  </script>
+</body>
+</html>
