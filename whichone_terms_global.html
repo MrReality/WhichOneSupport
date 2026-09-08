@@ -20,10 +20,16 @@
     .lang { display: none; }
     .lang.active { display: block; }
     @media (max-width: 640px) { main { width: 100%; margin: 10px 0; padding: 22px 18px; } h1 { font-size: 24px; } }
+      .platform-content { display: none; }
+    .platform-content.active-platform { display: block; }
+    .platform-picker { margin-bottom: 16px; }
+    #platformSelect { padding: 8px 10px; max-width: 100%; font: inherit; }
   </style>
 </head>
 <body>
   <main>
+<div class="platform-picker"><label for="platformSelect">平台 / Platform </label><select id="platformSelect"><option value="ios">iOS</option><option value="android">Android</option></select></div>
+
     <label for="languageSelect">Language</label>
     <select id="languageSelect" aria-label="Language">
       <option value="en" selected>English</option>
@@ -36,186 +42,505 @@
       <option value="pt">Português</option>
     </select>
 
-    <section class="lang active" data-lang="en" lang="en">
+    <section class="lang active" data-lang="en" lang="en"><div class="platform-content active-platform" data-platform="ios">
       <h1>WhichOne Terms of Service</h1>
-      <p class="meta">Effective date: May 28, 2026</p>
+      <p class="meta">Updated and effective: September 8, 2026</p>
       <div class="notice"><p>WhichOne has no account registration or login. The app may offer in-app purchases, ad removal, and Google Ads/AdMob advertising.</p></div>
       <h2>1. Acceptance</h2><p>By downloading, installing, accessing, or using WhichOne, you agree to these Terms. If you do not agree, please stop using the app.</p>
       <h2>2. Service</h2><p>The app provides choice, decision-assistance, randomization, and preference tools. Features may change with updates, platform requirements, or operational needs.</p>
-      <h2>3. Scope of use</h2><p>The app is suitable for low-risk everyday and entertainment scenarios, such as what to eat, where to go, what to do, who goes first, or how to split groups. It is not for financial, medical, legal, investment, safety, personal-rights, or other professional decisions.</p>
+
+      <div data-agent-disclosure="terms">
+      <h2>Smart suggestions and Apple services</h2>
+      <p>The smart assistant may use Apple Foundation Models, Private Cloud Compute (PCC), speech recognition, MapKit and WeatherKit where supported by the app version, system, device, language and region. Some functions need permission, a network connection or available service quota. When unavailable, the app may offer text input, local processing or general suggestions instead. A paid entitlement does not remove Apple’s technical, regional or service limits.</p>
+      <p>AI-generated suggestions may be incorrect or incomplete. Place details, opening hours, distances and weather can be delayed or inaccurate. Check the venue and official weather or safety information before acting. Suggestions are not a booking, an order, a safety assurance or professional advice; opening navigation uses Apple Maps and its terms. We do not guarantee that a recommended venue meets dietary, allergy or accessibility requirements.</p>
+      <p>You choose which text to send and whether to open navigation or start a game. Review speech transcripts before sending and only submit information you are entitled to use. Processing of conversations, location, speech, memories and feedback is described in the Privacy Policy. Nothing in this section limits mandatory consumer rights.</p>
+      <p><a data-policy-platform href="whichone_privacy_policy_global.html?lang=en">Privacy Policy</a></p>
+      </div>
+<h2>3. Scope of use</h2><p>The app is suitable for low-risk everyday and entertainment scenarios, such as what to eat, where to go, what to do, who goes first, or how to split groups. It is not for financial, medical, legal, investment, safety, personal-rights, or other professional decisions.</p>
       <h2>4. Randomness and entertainment</h2><p>The app is for entertainment and everyday reference only. It does not predict the future, does not promise correct or optimal results, and does not include real-money betting, cash rewards, or gambling mechanisms.</p>
       <h2>5. No account</h2><p>The app currently has no account registration or login. Settings, preferences, and purchase status may rely on local device storage, app store purchase records, or RevenueCat entitlements.</p>
-      <h2>6. In-app purchases and ad removal</h2><p>The app may offer one-time purchases, subscriptions, or ad-removal products. Product details, prices, billing periods, trials, renewals, and refunds are governed by the App Store or Google Play listing and rules.</p>
+      <h2>6. In-app purchases and ad removal</h2><p>The app may offer one-time purchases, subscriptions, or ad-removal products. Product details, prices, billing periods, trials, renewals, and refunds are governed by the Apple App Store listing and rules.</p>
       <h2>7. Ads</h2><p>The app may show ads from Google Ads/AdMob or other advertising providers. We do not guarantee third-party ad content, linked pages, products, or services.</p>
       <h2>8. User conduct</h2><ul><li>Do not use the app for unlawful, fraudulent, infringing, or harmful purposes.</li><li>Do not reverse engineer, crack, tamper with, or bypass payment or ad mechanisms.</li><li>Do not attack, overload, automate abuse of, or interfere with the app or third-party services.</li><li>Do not copy, sell, rent, sublicense, or distribute any part of the app without permission.</li></ul>
       <h2>9. Intellectual property</h2><p>The app and its interface, code, graphics, text, names, marks, sounds, animations, and other content belong to us or relevant rights holders.</p>
-      <h2>10. Third-party services</h2><p>The app may rely on Google Ads/AdMob, RevenueCat, Apple App Store, Google Play, and other third-party services. Those services are governed by their own terms and policies.</p>
+      <h2>10. Third-party services</h2><p>The app may rely on Google Ads/AdMob, RevenueCat, Apple App Store, Apple App Store, and other third-party services. Those services are governed by their own terms and policies.</p>
       <h2>11. Disclaimer</h2><p>The app is provided “as is” and “as available”. We do not guarantee uninterrupted, error-free, secure, or perfectly suitable operation. Results are for reference only and are not professional advice.</p>
       <h2>12. Limitation of liability</h2><p>To the maximum extent permitted by applicable law, we are not liable for indirect, incidental, special, punitive, data-loss, profit-loss, or business-interruption damages arising from use of the app.</p>
       <h2>13. Changes and termination</h2><p>We may update, suspend, or discontinue features due to product planning, maintenance, legal requirements, platform policies, or technical reasons. You may stop using and uninstall the app at any time.</p>
       <h2>14. Governing law</h2><p>These Terms are governed by the laws applicable to the developer’s place of operation, unless mandatory consumer protection laws in your country or region require otherwise.</p>
       <h2>15. Contact</h2><ul><li>Developer: mixReality</li><li>Email: mixmoodgarden@163.com</li></ul>
       <p class="note">These Terms are for general information and are not legal advice.</p>
-    </section>
+    </div>
+<div class="platform-content" data-platform="android"><h1>WhichOne Terms of Service</h1>
+      <p class="meta">Updated and effective: September 8, 2026</p>
+<div class="notice"><p>The Android version provides local everyday choice and entertainment tools and may show ads. It does not sell VIP, Plus, subscriptions or ad-removal entitlements and has no Agent features. iOS-only features and purchase terms do not apply.</p></div>
+<h2>1. Acceptance</h2><p>By downloading, installing, accessing, or using WhichOne, you agree to these Terms. If you do not agree, please stop using the app.</p>
 
-    <section class="lang" data-lang="zh-Hans" lang="zh-CN">
+<h2>2. Service</h2><p>The Android version provides local everyday choice and entertainment tools and may show ads. It does not sell VIP, Plus, subscriptions or ad-removal entitlements and has no Agent features. iOS-only features and purchase terms do not apply.</p>
+<h2>3. Scope of use</h2><p>The app is suitable for low-risk everyday and entertainment scenarios, such as what to eat, where to go, what to do, who goes first, or how to split groups. It is not for financial, medical, legal, investment, safety, personal-rights, or other professional decisions.</p>
+
+<h2>4. Randomness and entertainment</h2><p>The app is for entertainment and everyday reference only. It does not predict the future, does not promise correct or optimal results, and does not include real-money betting, cash rewards, or gambling mechanisms.</p>
+
+<h2>5. No account</h2><p>The app has no account system. Local settings and game records depend on device storage. Advertising services are governed by their own terms and privacy policies.</p>
+<h2>6. Ads</h2><p>The app may show ads from Google Ads/AdMob or other advertising providers. We do not guarantee third-party ad content, linked pages, products, or services.</p>
+
+<h2>7. User conduct</h2><ul><li>Do not use the app for unlawful, fraudulent, infringing, or harmful purposes.</li><li>Do not reverse engineer, crack, tamper with, or bypass payment or ad mechanisms.</li><li>Do not attack, overload, automate abuse of, or interfere with the app or third-party services.</li><li>Do not copy, sell, rent, sublicense, or distribute any part of the app without permission.</li></ul>
+
+<h2>8. Intellectual property</h2><p>The app and its interface, code, graphics, text, names, marks, sounds, animations, and other content belong to us or relevant rights holders.</p>
+
+<h2>9. Third-party services</h2><p>The app has no account system. Local settings and game records depend on device storage. Advertising services are governed by their own terms and privacy policies.</p>
+<h2>10. Disclaimer</h2><p>The app is provided “as is” and “as available”. We do not guarantee uninterrupted, error-free, secure, or perfectly suitable operation. Results are for reference only and are not professional advice.</p>
+
+<h2>11. Limitation of liability</h2><p>To the maximum extent permitted by applicable law, we are not liable for indirect, incidental, special, punitive, data-loss, profit-loss, or business-interruption damages arising from use of the app.</p>
+
+<h2>12. Changes and termination</h2><p>We may update, suspend, or discontinue features due to product planning, maintenance, legal requirements, platform policies, or technical reasons. You may stop using and uninstall the app at any time.</p>
+
+<h2>13. Governing law</h2><p>These Terms are governed by the laws applicable to the developer’s place of operation, unless mandatory consumer protection laws in your country or region require otherwise.</p>
+
+<h2>14. Contact</h2><ul><li>Developer: mixReality</li><li>Email: mixmoodgarden@163.com</li></ul>
+      <p class="note">These Terms are for general information and are not legal advice.</p>
+
+</div>
+</section>
+
+    <section class="lang" data-lang="zh-Hans" lang="zh-CN"><div class="platform-content active-platform" data-platform="ios">
       <h1>WhichOne 服务条款</h1>
-      <p class="meta">生效日期：2026 年 5 月 28 日</p>
+      <p class="meta">更新及生效日期：2026 年 9 月 8 日</p>
       <div class="notice"><p>本应用不提供账号注册或登录功能。应用可能提供应用内购买、去广告功能，并可能展示 Google Ads/AdMob 广告。</p></div>
       <h2>1. 接受条款</h2><p>当你下载、安装、访问或使用 WhichOne 时，即表示你同意本服务条款。若不同意，请停止使用本应用。</p>
       <h2>2. 服务内容</h2><p>本应用提供选择、决策辅助、随机或偏好相关工具，功能可能随版本、平台要求或运营安排调整。</p>
-      <h2>3. 用途边界</h2><p>本应用适合用于吃什么、去哪儿、做什么、谁先来、如何分组等低风险日常和娱乐场景，不用于金融、医疗、法律、投资、安全、人身权益或其他专业决策。</p>
+
+      <div data-agent-disclosure="terms">
+      <h2>智能建议与 Apple 服务</h2>
+      <p>智能助手可能使用 Apple Foundation Models、Private Cloud Compute（PCC）、语音识别、MapKit 和 WeatherKit，具体取决于应用版本、系统、设备、语言及地区支持。部分能力需要权限、网络连接或可用的服务额度；不可用时，应用可能提供文字输入、本机处理或通用建议。付费权益不解除 Apple 的技术、地区或服务限制。</p>
+      <p>AI 生成的建议可能存在错误或遗漏；地点资料、营业时间、距离和天气可能延迟或不准确。行动前请核实商家信息以及官方天气、安全提示。建议不构成预订、下单、安全保证或专业意见；打开导航后适用 Apple 地图的服务条款。我们不保证推荐地点符合你的饮食、过敏或无障碍需求。</p>
+      <p>你自行决定发送哪些文字、是否打开导航或开始游戏；发送前请检查语音转写，并仅提交你有权使用的信息。对话、位置、语音、记忆及反馈的处理详见《隐私政策》。本节不限制法律规定的消费者权利。</p>
+      <p><a data-policy-platform href="whichone_privacy_policy_global.html?lang=zh-Hans">隐私政策</a></p>
+      </div>
+<h2>3. 用途边界</h2><p>本应用适合用于吃什么、去哪儿、做什么、谁先来、如何分组等低风险日常和娱乐场景，不用于金融、医疗、法律、投资、安全、人身权益或其他专业决策。</p>
       <h2>4. 随机与娱乐</h2><p>本应用仅用于娱乐和日常参考，不承诺预测未来，不保证结果正确或最佳，不包含真钱下注、现金奖励或博彩机制。</p>
       <h2>5. 无账号使用</h2><p>本应用目前无账号注册或登录。设置、偏好或购买状态可能依赖本地存储、应用商店购买记录或 RevenueCat 权益。</p>
-      <h2>6. 内购与去广告</h2><p>本应用可能提供一次性购买、订阅或去广告项目。商品、价格、计费周期、试用、续订和退款以 App Store 或 Google Play 展示和规则为准。</p>
+      <h2>6. 内购与去广告</h2><p>本应用可能提供一次性购买、订阅或去广告项目。商品、价格、计费周期、试用、续订和退款以 App Store 或 Apple App Store 展示和规则为准。</p>
       <h2>7. 广告</h2><p>本应用可能展示 Google Ads/AdMob 或其他广告服务提供的广告。我们不对第三方广告内容、链接页面、商品或服务作出保证。</p>
       <h2>8. 用户行为规范</h2><ul><li>不得以违法、欺诈、侵权或损害他人权益的方式使用本应用。</li><li>不得反向工程、破解、篡改或绕过付费或广告机制。</li><li>不得攻击、滥用、干扰本应用或第三方服务。</li><li>未经许可不得复制、出售、出租、再授权或传播本应用的任何部分。</li></ul>
       <h2>9. 知识产权</h2><p>本应用及其界面、代码、图形、文本、名称、标识、音效、动画和其他内容归我们或相关权利人所有。</p>
-      <h2>10. 第三方服务</h2><p>本应用可能依赖 Google Ads/AdMob、RevenueCat、Apple App Store、Google Play 等第三方服务。第三方服务适用其自身条款和政策。</p>
+      <h2>10. 第三方服务</h2><p>本应用可能依赖 Google Ads/AdMob、RevenueCat、Apple App Store、Apple App Store 等第三方服务。第三方服务适用其自身条款和政策。</p>
       <h2>11. 免责声明和责任限制</h2><p>本应用按“现状”和“可用”基础提供。结果仅供参考，不构成专业建议。在适用法律允许的最大范围内，我们不承担间接、附带、特殊、惩罚性、数据丢失、利润损失或业务中断损害责任。</p>
       <h2>12. 变更、终止与适用法律</h2><p>我们可能更新、暂停或终止功能。除你所在国家或地区强制性消费者保护法律另有要求外，本条款适用开发者运营所在地法律。</p>
       <h2>13. 联系我们</h2><ul><li>开发者：mixReality</li><li>邮箱：mixmoodgarden@163.com</li></ul>
       <p class="note">本条款用于一般信息展示，不构成正式法律意见。</p>
-    </section>
+    </div>
+<div class="platform-content" data-platform="android"><h1>WhichOne 服务条款</h1>
+      <p class="meta">更新及生效日期：2026 年 9 月 8 日</p>
+<div class="notice"><p>Android 版本提供本地日常选择及娱乐工具，并可能展示广告；不销售 VIP、Plus、订阅或去广告权益，不提供 Agent 能力。iOS 专属功能及购买条款不适用于本版本。</p></div>
+<h2>1. 接受条款</h2><p>当你下载、安装、访问或使用 WhichOne 时，即表示你同意本服务条款。若不同意，请停止使用本应用。</p>
 
-    <section class="lang" data-lang="zh-Hant" lang="zh-Hant">
+<h2>2. 服务内容</h2><p>Android 版本提供本地日常选择及娱乐工具，并可能展示广告；不销售 VIP、Plus、订阅或去广告权益，不提供 Agent 能力。iOS 专属功能及购买条款不适用于本版本。</p>
+<h2>3. 用途边界</h2><p>本应用适合用于吃什么、去哪儿、做什么、谁先来、如何分组等低风险日常和娱乐场景，不用于金融、医疗、法律、投资、安全、人身权益或其他专业决策。</p>
+
+<h2>4. 随机与娱乐</h2><p>本应用仅用于娱乐和日常参考，不承诺预测未来，不保证结果正确或最佳，不包含真钱下注、现金奖励或博彩机制。</p>
+
+<h2>5. 无账号使用</h2><p>本应用无账号系统，本地设置及游戏记录依赖设备存储。广告服务适用其自身服务条款和隐私政策。</p>
+<h2>6. 广告</h2><p>本应用可能展示 Google Ads/AdMob 或其他广告服务提供的广告。我们不对第三方广告内容、链接页面、商品或服务作出保证。</p>
+
+<h2>7. 用户行为规范</h2><ul><li>不得以违法、欺诈、侵权或损害他人权益的方式使用本应用。</li><li>不得反向工程、破解、篡改或绕过付费或广告机制。</li><li>不得攻击、滥用、干扰本应用或第三方服务。</li><li>未经许可不得复制、出售、出租、再授权或传播本应用的任何部分。</li></ul>
+
+<h2>8. 知识产权</h2><p>本应用及其界面、代码、图形、文本、名称、标识、音效、动画和其他内容归我们或相关权利人所有。</p>
+
+<h2>9. 第三方服务</h2><p>本应用无账号系统，本地设置及游戏记录依赖设备存储。广告服务适用其自身服务条款和隐私政策。</p>
+<h2>10. 免责声明和责任限制</h2><p>本应用按“现状”和“可用”基础提供。结果仅供参考，不构成专业建议。在适用法律允许的最大范围内，我们不承担间接、附带、特殊、惩罚性、数据丢失、利润损失或业务中断损害责任。</p>
+
+<h2>11. 变更、终止与适用法律</h2><p>我们可能更新、暂停或终止功能。除你所在国家或地区强制性消费者保护法律另有要求外，本条款适用开发者运营所在地法律。</p>
+
+<h2>12. 联系我们</h2><ul><li>开发者：mixReality</li><li>邮箱：mixmoodgarden@163.com</li></ul>
+      <p class="note">本条款用于一般信息展示，不构成正式法律意见。</p>
+
+</div>
+</section>
+
+    <section class="lang" data-lang="zh-Hant" lang="zh-Hant"><div class="platform-content active-platform" data-platform="ios">
       <h1>WhichOne 服務條款</h1>
-      <p class="meta">生效日期：2026 年 5 月 28 日</p>
+      <p class="meta">更新及生效日期：2026 年 9 月 8 日</p>
       <div class="notice"><p>本應用程式不提供帳號註冊或登入功能。應用程式可能提供應用程式內購買、移除廣告功能，並可能顯示 Google Ads/AdMob 廣告。</p></div>
       <h2>1. 接受條款</h2><p>當你下載、安裝、存取或使用 WhichOne，即表示你同意本服務條款。若不同意，請停止使用本應用。</p>
       <h2>2. 服務內容</h2><p>本應用提供選擇、決策輔助、隨機或偏好相關工具，功能可能隨版本、平台要求或營運安排調整。</p>
-      <h2>3. 用途邊界</h2><p>本應用適合用於吃什麼、去哪裡、做什麼、誰先來、如何分組等低風險日常和娛樂場景，不用於金融、醫療、法律、投資、安全、人身權益或其他專業決策。</p>
+
+      <div data-agent-disclosure="terms">
+      <h2>智慧建議與 Apple 服務</h2>
+      <p>智慧助理可能使用 Apple Foundation Models、Private Cloud Compute（PCC）、語音辨識、MapKit 及 WeatherKit，依應用版本、系統、裝置、語言與地區支援而定。部分能力需要權限、網路或可用服務額度；不可用時可能提供文字輸入、本機處理或一般建議。付費權益不會解除 Apple 的技術、地區或服務限制。</p>
+      <p>AI 建議可能錯誤或不完整；地點資料、營業時間、距離和天氣可能延遲或不準確。行動前請核實商家資訊及官方天氣、安全提示。建議不構成預訂、下單、安全保證或專業意見；開啟導航後適用 Apple 地圖條款。我們不保證推薦地點符合飲食、過敏或無障礙需求。</p>
+      <p>你決定傳送哪些文字、是否開啟導航或遊戲。傳送前請檢查語音轉寫，並僅提供有權使用的資訊。對話、位置、語音、記憶與回饋的處理詳見隱私政策。本節不限制法定消費者權利。</p>
+      <p><a data-policy-platform href="whichone_privacy_policy_global.html?lang=zh-Hant">隱私政策</a></p>
+      </div>
+<h2>3. 用途邊界</h2><p>本應用適合用於吃什麼、去哪裡、做什麼、誰先來、如何分組等低風險日常和娛樂場景，不用於金融、醫療、法律、投資、安全、人身權益或其他專業決策。</p>
       <h2>4. 隨機與娛樂</h2><p>本應用僅用於娛樂和日常參考，不承諾預測未來，不保證結果正確或最佳，不包含真錢下注、現金獎勵或博彩機制。</p>
       <h2>5. 無帳號使用</h2><p>本應用目前無帳號註冊或登入。設定、偏好或購買狀態可能依賴本機儲存、應用商店購買記錄或 RevenueCat 權益。</p>
-      <h2>6. 內購與移除廣告</h2><p>本應用可能提供一次性購買、訂閱或移除廣告項目。商品、價格、計費週期、試用、續訂和退款以 App Store 或 Google Play 顯示和規則為準。</p>
+      <h2>6. 內購與移除廣告</h2><p>本應用可能提供一次性購買、訂閱或移除廣告項目。商品、價格、計費週期、試用、續訂和退款以 App Store 或 Apple App Store 顯示和規則為準。</p>
       <h2>7. 廣告</h2><p>本應用可能顯示 Google Ads/AdMob 或其他廣告服務提供的廣告。我們不對第三方廣告內容、連結頁面、商品或服務作出保證。</p>
       <h2>8. 使用者行為規範</h2><ul><li>不得以違法、詐欺、侵權或損害他人權益的方式使用本應用。</li><li>不得反向工程、破解、篡改或繞過付費或廣告機制。</li><li>不得攻擊、濫用、干擾本應用或第三方服務。</li><li>未經許可不得複製、出售、出租、再授權或傳播本應用的任何部分。</li></ul>
       <h2>9. 智慧財產權</h2><p>本應用及其介面、程式碼、圖形、文字、名稱、標識、音效、動畫和其他內容歸我們或相關權利人所有。</p>
-      <h2>10. 第三方服務</h2><p>本應用可能依賴 Google Ads/AdMob、RevenueCat、Apple App Store、Google Play 等第三方服務。第三方服務適用其自身條款和政策。</p>
+      <h2>10. 第三方服務</h2><p>本應用可能依賴 Google Ads/AdMob、RevenueCat、Apple App Store、Apple App Store 等第三方服務。第三方服務適用其自身條款和政策。</p>
       <h2>11. 免責聲明和責任限制</h2><p>本應用按「現狀」和「可用」基礎提供。結果僅供參考，不構成專業建議。在適用法律允許的最大範圍內，我們不承擔間接、附帶、特殊、懲罰性、資料遺失、利潤損失或業務中斷損害責任。</p>
       <h2>12. 變更、終止與適用法律</h2><p>我們可能更新、暫停或終止功能。除你所在國家或地區強制性消費者保護法律另有要求外，本條款適用開發者營運所在地法律。</p>
       <h2>13. 聯絡我們</h2><ul><li>開發者：mixReality</li><li>電子郵件：mixmoodgarden@163.com</li></ul>
       <p class="note">本條款僅供一般資訊展示，不構成法律意見。</p>
-    </section>
+    </div>
+<div class="platform-content" data-platform="android"><h1>WhichOne 服務條款</h1>
+      <p class="meta">更新及生效日期：2026 年 9 月 8 日</p>
+<div class="notice"><p>Android 版本提供本機日常選擇及娛樂工具，可能顯示廣告；不銷售 VIP、Plus、訂閱或移除廣告權益，亦無 Agent 能力。iOS 專屬功能與購買條款不適用。</p></div>
+<h2>1. 接受條款</h2><p>當你下載、安裝、存取或使用 WhichOne，即表示你同意本服務條款。若不同意，請停止使用本應用。</p>
 
-    <section class="lang" data-lang="ja" lang="ja">
+<h2>2. 服務內容</h2><p>Android 版本提供本機日常選擇及娛樂工具，可能顯示廣告；不銷售 VIP、Plus、訂閱或移除廣告權益，亦無 Agent 能力。iOS 專屬功能與購買條款不適用。</p>
+<h2>3. 用途邊界</h2><p>本應用適合用於吃什麼、去哪裡、做什麼、誰先來、如何分組等低風險日常和娛樂場景，不用於金融、醫療、法律、投資、安全、人身權益或其他專業決策。</p>
+
+<h2>4. 隨機與娛樂</h2><p>本應用僅用於娛樂和日常參考，不承諾預測未來，不保證結果正確或最佳，不包含真錢下注、現金獎勵或博彩機制。</p>
+
+<h2>5. 無帳號使用</h2><p>本應用無帳號系統，本機設定及遊戲記錄依賴裝置儲存。廣告服務適用其自身條款與隱私政策。</p>
+<h2>6. 廣告</h2><p>本應用可能顯示 Google Ads/AdMob 或其他廣告服務提供的廣告。我們不對第三方廣告內容、連結頁面、商品或服務作出保證。</p>
+
+<h2>7. 使用者行為規範</h2><ul><li>不得以違法、詐欺、侵權或損害他人權益的方式使用本應用。</li><li>不得反向工程、破解、篡改或繞過付費或廣告機制。</li><li>不得攻擊、濫用、干擾本應用或第三方服務。</li><li>未經許可不得複製、出售、出租、再授權或傳播本應用的任何部分。</li></ul>
+
+<h2>8. 智慧財產權</h2><p>本應用及其介面、程式碼、圖形、文字、名稱、標識、音效、動畫和其他內容歸我們或相關權利人所有。</p>
+
+<h2>9. 第三方服務</h2><p>本應用無帳號系統，本機設定及遊戲記錄依賴裝置儲存。廣告服務適用其自身條款與隱私政策。</p>
+<h2>10. 免責聲明和責任限制</h2><p>本應用按「現狀」和「可用」基礎提供。結果僅供參考，不構成專業建議。在適用法律允許的最大範圍內，我們不承擔間接、附帶、特殊、懲罰性、資料遺失、利潤損失或業務中斷損害責任。</p>
+
+<h2>11. 變更、終止與適用法律</h2><p>我們可能更新、暫停或終止功能。除你所在國家或地區強制性消費者保護法律另有要求外，本條款適用開發者營運所在地法律。</p>
+
+<h2>12. 聯絡我們</h2><ul><li>開發者：mixReality</li><li>電子郵件：mixmoodgarden@163.com</li></ul>
+      <p class="note">本條款僅供一般資訊展示，不構成法律意見。</p>
+
+</div>
+</section>
+
+    <section class="lang" data-lang="ja" lang="ja"><div class="platform-content active-platform" data-platform="ios">
       <h1>WhichOne 利用規約</h1>
-      <p class="meta">施行日：2026年5月28日</p>
+      <p class="meta">更新日・施行日：2026年9月8日</p>
       <div class="notice"><p>本アプリにはアカウント登録またはログイン機能はありません。アプリ内購入、広告削除機能、Google Ads/AdMob 広告を提供する場合があります。</p></div>
       <h2>1. 同意</h2><p>WhichOne をダウンロード、インストール、アクセスまたは使用することで、本規約に同意したものとみなされます。同意しない場合は利用を停止してください。</p>
       <h2>2. サービス内容</h2><p>本アプリは選択、意思決定補助、ランダム化、好みに関するツールを提供します。機能は更新、プラットフォーム要件、運営上の都合により変更される場合があります。</p>
-      <h2>3. 利用範囲</h2><p>本アプリは、何を食べるか、どこへ行くか、何をするか、誰が先か、グループ分けなど低リスクの日常・娯楽用途に適しています。金融、医療、法律、投資、安全、権利に関わる事項、その他専門的判断には使用しないでください。</p>
+
+      <div data-agent-disclosure="terms">
+      <h2>スマート提案と Apple サービス</h2>
+      <p>アシスタントは、アプリのバージョン、OS、端末、言語、地域が対応する場合に Apple Foundation Models、Private Cloud Compute（PCC）、音声認識、MapKit、WeatherKit を使用できます。一部の機能には許可、通信、サービス利用枠が必要で、利用できなければ文字入力、端末処理、一般的な提案へ切り替わることがあります。有料の権利も Apple の技術・地域・サービス上の制限を解除しません。</p>
+      <p>AI の提案には誤りや不足があり、場所、営業時間、距離、天気の情報は遅延・不正確な場合があります。行動前に店舗や公的な気象・安全情報を確認してください。提案は予約、注文、安全保証、専門的助言ではありません。ナビゲーションには Apple マップの規約が適用されます。食事、アレルギー、バリアフリーの条件に適合する保証はありません。</p>
+      <p>送信する文章、ナビゲーションやゲームの開始は利用者が選びます。音声認識を確認してから送信し、利用する権利のある情報のみ提供してください。会話、位置、音声、メモリー、評価の処理はプライバシーポリシーをご覧ください。本項は強行法規による消費者の権利を制限しません。</p>
+      <p><a data-policy-platform href="whichone_privacy_policy_global.html?lang=ja">プライバシーポリシー</a></p>
+      </div>
+<h2>3. 利用範囲</h2><p>本アプリは、何を食べるか、どこへ行くか、何をするか、誰が先か、グループ分けなど低リスクの日常・娯楽用途に適しています。金融、医療、法律、投資、安全、権利に関わる事項、その他専門的判断には使用しないでください。</p>
       <h2>4. ランダム性と娯楽</h2><p>本アプリは娯楽および日常参考用です。未来予測、正確性、最適性を保証せず、現金賭け、現金報酬、ギャンブル機能を含みません。</p>
       <h2>5. アカウントなし</h2><p>本アプリには登録やログイン機能がありません。設定、好み、購入状態は端末内保存、アプリストア購入記録、RevenueCat の権利情報に依存する場合があります。</p>
-      <h2>6. アプリ内購入と広告削除</h2><p>本アプリは買い切り、購読、広告削除商品を提供する場合があります。商品、価格、請求期間、試用、更新、返金は App Store または Google Play の表示と規則に従います。</p>
+      <h2>6. アプリ内購入と広告削除</h2><p>本アプリは買い切り、購読、広告削除商品を提供する場合があります。商品、価格、請求期間、試用、更新、返金は App Store または Apple App Store の表示と規則に従います。</p>
       <h2>7. 広告</h2><p>本アプリは Google Ads/AdMob またはその他広告サービスの広告を表示する場合があります。第三者広告、リンク先、商品、サービスについて保証しません。</p>
       <h2>8. 禁止行為</h2><ul><li>違法、詐欺、権利侵害、他者に損害を与える目的で使用しないこと。</li><li>リバースエンジニアリング、改ざん、支払いまたは広告機構の回避をしないこと。</li><li>本アプリまたは第三者サービスを攻撃、悪用、妨害しないこと。</li><li>許可なく本アプリの一部を複製、販売、賃貸、再許諾、配布しないこと。</li></ul>
       <h2>9. 知的財産</h2><p>本アプリおよびその画面、コード、画像、文章、名称、標章、音声、アニメーションその他内容は、当方または権利者に帰属します。</p>
-      <h2>10. 第三者サービス</h2><p>本アプリは Google Ads/AdMob、RevenueCat、Apple App Store、Google Play などに依存する場合があります。第三者サービスには各自の規約とポリシーが適用されます。</p>
+      <h2>10. 第三者サービス</h2><p>本アプリは Google Ads/AdMob、RevenueCat、Apple App Store、Apple App Store などに依存する場合があります。第三者サービスには各自の規約とポリシーが適用されます。</p>
       <h2>11. 免責と責任制限</h2><p>本アプリは「現状有姿」かつ「提供可能な範囲」で提供されます。結果は参考用であり専門的助言ではありません。適用法の許す最大範囲で、間接、付随、特別、懲罰的、データ損失、利益損失、事業中断の損害について責任を負いません。</p>
       <h2>12. 変更、終了、準拠法</h2><p>当方は機能を更新、停止または終了する場合があります。あなたの国または地域の強行的な消費者保護法が別途要求する場合を除き、本規約には開発者の運営地の法律が適用されます。</p>
       <h2>13. 連絡先</h2><ul><li>開発者：mixReality</li><li>メール：mixmoodgarden@163.com</li></ul>
       <p class="note">本規約は一般的な情報提供であり、法的助言ではありません。</p>
-    </section>
+    </div>
+<div class="platform-content" data-platform="android"><h1>WhichOne 利用規約</h1>
+      <p class="meta">更新日・施行日：2026年9月8日</p>
+<div class="notice"><p>Android 版はローカルの日常選択・娯楽ツールと広告を提供する場合があります。VIP、Plus、購読、広告削除を販売せず、Agent も提供しません。iOS 専用機能と購入条件は適用されません。</p></div>
+<h2>1. 同意</h2><p>WhichOne をダウンロード、インストール、アクセスまたは使用することで、本規約に同意したものとみなされます。同意しない場合は利用を停止してください。</p>
 
-    <section class="lang" data-lang="ko" lang="ko">
+<h2>2. サービス内容</h2><p>Android 版はローカルの日常選択・娯楽ツールと広告を提供する場合があります。VIP、Plus、購読、広告削除を販売せず、Agent も提供しません。iOS 専用機能と購入条件は適用されません。</p>
+<h2>3. 利用範囲</h2><p>本アプリは、何を食べるか、どこへ行くか、何をするか、誰が先か、グループ分けなど低リスクの日常・娯楽用途に適しています。金融、医療、法律、投資、安全、権利に関わる事項、その他専門的判断には使用しないでください。</p>
+
+<h2>4. ランダム性と娯楽</h2><p>本アプリは娯楽および日常参考用です。未来予測、正確性、最適性を保証せず、現金賭け、現金報酬、ギャンブル機能を含みません。</p>
+
+<h2>5. アカウントなし</h2><p>アカウントはなく、設定やゲーム記録は端末の保存領域に依存します。広告サービスには独自の規約とプライバシーポリシーが適用されます。</p>
+<h2>6. 広告</h2><p>本アプリは Google Ads/AdMob またはその他広告サービスの広告を表示する場合があります。第三者広告、リンク先、商品、サービスについて保証しません。</p>
+
+<h2>7. 禁止行為</h2><ul><li>違法、詐欺、権利侵害、他者に損害を与える目的で使用しないこと。</li><li>リバースエンジニアリング、改ざん、支払いまたは広告機構の回避をしないこと。</li><li>本アプリまたは第三者サービスを攻撃、悪用、妨害しないこと。</li><li>許可なく本アプリの一部を複製、販売、賃貸、再許諾、配布しないこと。</li></ul>
+
+<h2>8. 知的財産</h2><p>本アプリおよびその画面、コード、画像、文章、名称、標章、音声、アニメーションその他内容は、当方または権利者に帰属します。</p>
+
+<h2>9. 第三者サービス</h2><p>アカウントはなく、設定やゲーム記録は端末の保存領域に依存します。広告サービスには独自の規約とプライバシーポリシーが適用されます。</p>
+<h2>10. 免責と責任制限</h2><p>本アプリは「現状有姿」かつ「提供可能な範囲」で提供されます。結果は参考用であり専門的助言ではありません。適用法の許す最大範囲で、間接、付随、特別、懲罰的、データ損失、利益損失、事業中断の損害について責任を負いません。</p>
+
+<h2>11. 変更、終了、準拠法</h2><p>当方は機能を更新、停止または終了する場合があります。あなたの国または地域の強行的な消費者保護法が別途要求する場合を除き、本規約には開発者の運営地の法律が適用されます。</p>
+
+<h2>12. 連絡先</h2><ul><li>開発者：mixReality</li><li>メール：mixmoodgarden@163.com</li></ul>
+      <p class="note">本規約は一般的な情報提供であり、法的助言ではありません。</p>
+
+</div>
+</section>
+
+    <section class="lang" data-lang="ko" lang="ko"><div class="platform-content active-platform" data-platform="ios">
       <h1>WhichOne 서비스 약관</h1>
-      <p class="meta">시행일: 2026년 5월 28일</p>
+      <p class="meta">개정 및 시행일: 2026년 9월 8일</p>
       <div class="notice"><p>본 앱은 계정 등록 또는 로그인 기능을 제공하지 않습니다. 인앱 구매, 광고 제거 기능 및 Google Ads/AdMob 광고를 제공할 수 있습니다.</p></div>
       <h2>1. 동의</h2><p>WhichOne을 다운로드, 설치, 접근 또는 사용하면 본 약관에 동의한 것으로 간주됩니다. 동의하지 않는 경우 사용을 중단해 주세요.</p>
       <h2>2. 서비스</h2><p>본 앱은 선택, 의사결정 보조, 무작위화 및 선호도 관련 도구를 제공합니다. 기능은 업데이트, 플랫폼 요구사항 또는 운영상 필요에 따라 변경될 수 있습니다.</p>
-      <h2>3. 이용 범위</h2><p>본 앱은 무엇을 먹을지, 어디로 갈지, 무엇을 할지, 누가 먼저 할지, 어떻게 그룹을 나눌지 등 저위험 일상 및 오락 상황에 적합합니다. 금융, 의료, 법률, 투자, 안전, 개인 권리 또는 기타 전문적 의사결정에는 사용하지 마세요.</p>
+
+      <div data-agent-disclosure="terms">
+      <h2>스마트 제안 및 Apple 서비스</h2>
+      <p>도우미는 앱 버전, 시스템, 기기, 언어 및 지역이 지원하는 경우 Apple Foundation Models, Private Cloud Compute(PCC), 음성 인식, MapKit 및 WeatherKit을 사용할 수 있습니다. 일부 기능에는 권한, 네트워크 및 서비스 이용 한도가 필요하며 사용할 수 없으면 글 입력, 기기 처리 또는 일반 제안으로 대체될 수 있습니다. 유료 이용 권한도 Apple의 기술·지역·서비스 제한을 해제하지 않습니다.</p>
+      <p>AI 제안에는 오류나 누락이 있을 수 있고 장소 정보, 영업시간, 거리 및 날씨는 지연되거나 부정확할 수 있습니다. 행동 전에 업체 및 공식 기상·안전 정보를 확인하세요. 제안은 예약, 주문, 안전 보장 또는 전문 조언이 아닙니다. 길찾기에는 Apple 지도 약관이 적용됩니다. 추천 장소가 식이, 알레르기 또는 접근성 요구를 충족한다고 보장하지 않습니다.</p>
+      <p>전송할 글, 길찾기 및 게임 시작은 사용자가 선택합니다. 전송 전에 음성 인식 결과를 확인하고 사용할 권리가 있는 정보만 제출하세요. 대화, 위치, 음성, 기억 및 피드백 처리는 개인정보 처리방침을 참고하세요. 이 조항은 법정 소비자 권리를 제한하지 않습니다.</p>
+      <p><a data-policy-platform href="whichone_privacy_policy_global.html?lang=ko">개인정보 처리방침</a></p>
+      </div>
+<h2>3. 이용 범위</h2><p>본 앱은 무엇을 먹을지, 어디로 갈지, 무엇을 할지, 누가 먼저 할지, 어떻게 그룹을 나눌지 등 저위험 일상 및 오락 상황에 적합합니다. 금융, 의료, 법률, 투자, 안전, 개인 권리 또는 기타 전문적 의사결정에는 사용하지 마세요.</p>
       <h2>4. 무작위성과 오락</h2><p>본 앱은 오락 및 일상 참고용입니다. 미래 예측, 정확성 또는 최적성을 보장하지 않으며, 실제 현금 베팅, 현금 보상 또는 도박 메커니즘을 포함하지 않습니다.</p>
       <h2>5. 계정 없음</h2><p>본 앱에는 가입 또는 로그인 기능이 없습니다. 설정, 선호도, 구매 상태는 기기 내 저장소, 앱 스토어 구매 기록 또는 RevenueCat 권한 정보에 의존할 수 있습니다.</p>
-      <h2>6. 인앱 구매 및 광고 제거</h2><p>본 앱은 일회성 구매, 구독 또는 광고 제거 상품을 제공할 수 있습니다. 상품, 가격, 청구 기간, 체험, 갱신 및 환불은 App Store 또는 Google Play 표시 및 규칙에 따릅니다.</p>
+      <h2>6. 인앱 구매 및 광고 제거</h2><p>본 앱은 일회성 구매, 구독 또는 광고 제거 상품을 제공할 수 있습니다. 상품, 가격, 청구 기간, 체험, 갱신 및 환불은 App Store 또는 Apple App Store 표시 및 규칙에 따릅니다.</p>
       <h2>7. 광고</h2><p>본 앱은 Google Ads/AdMob 또는 기타 광고 서비스의 광고를 표시할 수 있습니다. 당사는 제3자 광고 콘텐츠, 링크 페이지, 상품 또는 서비스를 보증하지 않습니다.</p>
       <h2>8. 이용자 행위</h2><ul><li>불법, 사기, 침해 또는 타인에게 해로운 목적으로 앱을 사용하지 마세요.</li><li>리버스 엔지니어링, 변조, 결제 또는 광고 메커니즘 우회를 하지 마세요.</li><li>본 앱 또는 제3자 서비스를 공격, 남용 또는 방해하지 마세요.</li><li>허가 없이 앱의 일부를 복사, 판매, 임대, 재라이선스 또는 배포하지 마세요.</li></ul>
       <h2>9. 지식재산권</h2><p>본 앱 및 인터페이스, 코드, 그래픽, 텍스트, 명칭, 표시, 사운드, 애니메이션 등 콘텐츠는 당사 또는 관련 권리자에게 귀속됩니다.</p>
-      <h2>10. 제3자 서비스</h2><p>본 앱은 Google Ads/AdMob, RevenueCat, Apple App Store, Google Play 등에 의존할 수 있습니다. 제3자 서비스에는 각자의 약관과 정책이 적용됩니다.</p>
+      <h2>10. 제3자 서비스</h2><p>본 앱은 Google Ads/AdMob, RevenueCat, Apple App Store, Apple App Store 등에 의존할 수 있습니다. 제3자 서비스에는 각자의 약관과 정책이 적용됩니다.</p>
       <h2>11. 면책 및 책임 제한</h2><p>본 앱은 “있는 그대로” 및 “이용 가능한 상태로” 제공됩니다. 결과는 참고용이며 전문적 조언이 아닙니다. 관련 법률이 허용하는 최대 범위에서 당사는 간접, 부수, 특별, 징벌적 손해, 데이터 손실, 이익 손실 또는 사업 중단 손해에 대해 책임지지 않습니다.</p>
       <h2>12. 변경, 종료 및 준거법</h2><p>당사는 기능을 업데이트, 중단 또는 종료할 수 있습니다. 이용자의 국가 또는 지역의 강행 소비자 보호법이 달리 요구하지 않는 한, 본 약관은 개발자 운영지의 법률을 따릅니다.</p>
       <h2>13. 문의</h2><ul><li>개발자: mixReality</li><li>이메일: mixmoodgarden@163.com</li></ul>
       <p class="note">본 약관은 일반 정보 제공용이며 법률 자문이 아닙니다.</p>
-    </section>
+    </div>
+<div class="platform-content" data-platform="android"><h1>WhichOne 서비스 약관</h1>
+      <p class="meta">개정 및 시행일: 2026년 9월 8일</p>
+<div class="notice"><p>Android 버전은 로컬 일상 선택·오락 도구를 제공하고 광고를 표시할 수 있습니다. VIP, Plus, 구독, 광고 제거를 판매하지 않으며 Agent 기능도 없습니다. iOS 전용 기능 및 구매 조건은 적용되지 않습니다.</p></div>
+<h2>1. 동의</h2><p>WhichOne을 다운로드, 설치, 접근 또는 사용하면 본 약관에 동의한 것으로 간주됩니다. 동의하지 않는 경우 사용을 중단해 주세요.</p>
 
-    <section class="lang" data-lang="es" lang="es">
+<h2>2. 서비스</h2><p>Android 버전은 로컬 일상 선택·오락 도구를 제공하고 광고를 표시할 수 있습니다. VIP, Plus, 구독, 광고 제거를 판매하지 않으며 Agent 기능도 없습니다. iOS 전용 기능 및 구매 조건은 적용되지 않습니다.</p>
+<h2>3. 이용 범위</h2><p>본 앱은 무엇을 먹을지, 어디로 갈지, 무엇을 할지, 누가 먼저 할지, 어떻게 그룹을 나눌지 등 저위험 일상 및 오락 상황에 적합합니다. 금융, 의료, 법률, 투자, 안전, 개인 권리 또는 기타 전문적 의사결정에는 사용하지 마세요.</p>
+
+<h2>4. 무작위성과 오락</h2><p>본 앱은 오락 및 일상 참고용입니다. 미래 예측, 정확성 또는 최적성을 보장하지 않으며, 실제 현금 베팅, 현금 보상 또는 도박 메커니즘을 포함하지 않습니다.</p>
+
+<h2>5. 계정 없음</h2><p>계정이 없으며 설정과 게임 기록은 기기 저장소에 의존합니다. 광고 서비스는 자체 약관 및 개인정보 정책을 따릅니다.</p>
+<h2>6. 광고</h2><p>본 앱은 Google Ads/AdMob 또는 기타 광고 서비스의 광고를 표시할 수 있습니다. 당사는 제3자 광고 콘텐츠, 링크 페이지, 상품 또는 서비스를 보증하지 않습니다.</p>
+
+<h2>7. 이용자 행위</h2><ul><li>불법, 사기, 침해 또는 타인에게 해로운 목적으로 앱을 사용하지 마세요.</li><li>리버스 엔지니어링, 변조, 결제 또는 광고 메커니즘 우회를 하지 마세요.</li><li>본 앱 또는 제3자 서비스를 공격, 남용 또는 방해하지 마세요.</li><li>허가 없이 앱의 일부를 복사, 판매, 임대, 재라이선스 또는 배포하지 마세요.</li></ul>
+
+<h2>8. 지식재산권</h2><p>본 앱 및 인터페이스, 코드, 그래픽, 텍스트, 명칭, 표시, 사운드, 애니메이션 등 콘텐츠는 당사 또는 관련 권리자에게 귀속됩니다.</p>
+
+<h2>9. 제3자 서비스</h2><p>계정이 없으며 설정과 게임 기록은 기기 저장소에 의존합니다. 광고 서비스는 자체 약관 및 개인정보 정책을 따릅니다.</p>
+<h2>10. 면책 및 책임 제한</h2><p>본 앱은 “있는 그대로” 및 “이용 가능한 상태로” 제공됩니다. 결과는 참고용이며 전문적 조언이 아닙니다. 관련 법률이 허용하는 최대 범위에서 당사는 간접, 부수, 특별, 징벌적 손해, 데이터 손실, 이익 손실 또는 사업 중단 손해에 대해 책임지지 않습니다.</p>
+
+<h2>11. 변경, 종료 및 준거법</h2><p>당사는 기능을 업데이트, 중단 또는 종료할 수 있습니다. 이용자의 국가 또는 지역의 강행 소비자 보호법이 달리 요구하지 않는 한, 본 약관은 개발자 운영지의 법률을 따릅니다.</p>
+
+<h2>12. 문의</h2><ul><li>개발자: mixReality</li><li>이메일: mixmoodgarden@163.com</li></ul>
+      <p class="note">본 약관은 일반 정보 제공용이며 법률 자문이 아닙니다.</p>
+
+</div>
+</section>
+
+    <section class="lang" data-lang="es" lang="es"><div class="platform-content active-platform" data-platform="ios">
       <h1>Términos de Servicio de WhichOne</h1>
-      <p class="meta">Fecha de entrada en vigor: 28 de mayo de 2026</p>
+      <p class="meta">Actualización y entrada en vigor: 8 de septiembre de 2026</p>
       <div class="notice"><p>WhichOne no tiene registro de cuenta ni inicio de sesión. La aplicación puede ofrecer compras dentro de la aplicación, eliminación de anuncios y publicidad de Google Ads/AdMob.</p></div>
       <h2>1. Aceptación</h2><p>Al descargar, instalar, acceder o usar WhichOne, aceptas estos Términos. Si no estás de acuerdo, por favor deja de usar la aplicación.</p>
       <h2>2. Servicio</h2><p>La aplicación proporciona herramientas de selección, asistencia para decisiones, aleatorización y preferencias. Las funciones pueden cambiar con actualizaciones, requisitos de la plataforma o necesidades operativas.</p>
-      <h2>3. Alcance de uso</h2><p>La aplicación es adecuada para escenarios diarios y de entretenimiento de bajo riesgo, como qué comer, a dónde ir, qué hacer, quién va primero o cómo dividir grupos. No es para decisiones financieras, médicas, legales, de inversión, seguridad, derechos personales u otras decisiones profesionales.</p>
+
+      <div data-agent-disclosure="terms">
+      <h2>Sugerencias inteligentes y servicios de Apple</h2>
+      <p>El asistente puede usar Apple Foundation Models, Private Cloud Compute (PCC), reconocimiento de voz, MapKit y WeatherKit según versión, sistema, dispositivo, idioma y región. Algunas funciones requieren permisos, red o cuota disponible. Si no están disponibles, pueden sustituirse por texto, procesamiento local o sugerencias generales. Pagar no elimina las limitaciones técnicas, regionales o de servicio de Apple.</p>
+      <p>Las sugerencias de IA pueden contener errores u omisiones; lugares, horarios, distancias y tiempo pueden estar desactualizados o ser inexactos. Verifica el establecimiento y las fuentes oficiales de meteorología y seguridad antes de actuar. Las sugerencias no constituyen reservas, pedidos, garantías de seguridad ni asesoramiento profesional. La navegación se rige por las condiciones de Apple Maps. No garantizamos que los lugares cumplan requisitos dietéticos, de alergias o accesibilidad.</p>
+      <p>Tú eliges qué enviar y si abrir navegación o iniciar un juego. Revisa las transcripciones y envía solo información que tengas derecho a usar. Consulta la Política de privacidad sobre conversaciones, ubicación, voz, recuerdos y valoraciones. Esta sección no limita los derechos imperativos de los consumidores.</p>
+      <p><a data-policy-platform href="whichone_privacy_policy_global.html?lang=es">Política de privacidad</a></p>
+      </div>
+<h2>3. Alcance de uso</h2><p>La aplicación es adecuada para escenarios diarios y de entretenimiento de bajo riesgo, como qué comer, a dónde ir, qué hacer, quién va primero o cómo dividir grupos. No es para decisiones financieras, médicas, legales, de inversión, seguridad, derechos personales u otras decisiones profesionales.</p>
       <h2>4. Aleatoriedad y entretenimiento</h2><p>La aplicación es solo para entretenimiento y referencia diaria. No predice el futuro, no promete resultados correctos u óptimos, y no incluye apuestas con dinero real, recompensas en efectivo o mecanismos de juego.</p>
       <h2>5. Sin cuenta</h2><p>La aplicación actualmente no tiene registro de cuenta ni inicio de sesión. La configuración, preferencias y estado de compra pueden depender del almacenamiento local del dispositivo, registros de compra de la tienda de aplicaciones o derechos de RevenueCat.</p>
-      <h2>6. Compras dentro de la aplicación y eliminación de anuncios</h2><p>La aplicación puede ofrecer compras únicas, suscripciones o productos de eliminación de anuncios. Los detalles del producto, precios, períodos de facturación, pruebas, renovaciones y reembolsos se rigen por el listado y las reglas de App Store o Google Play.</p>
+      <h2>6. Compras dentro de la aplicación y eliminación de anuncios</h2><p>La aplicación puede ofrecer compras únicas, suscripciones o productos de eliminación de anuncios. Los detalles del producto, precios, períodos de facturación, pruebas, renovaciones y reembolsos se rigen por el listado y las reglas de App Store o Apple App Store.</p>
       <h2>7. Anuncios</h2><p>La aplicación puede mostrar anuncios de Google Ads/AdMob u otros proveedores de publicidad. No garantizamos el contenido de anuncios de terceros, páginas enlazadas, productos o servicios.</p>
       <h2>8. Conducta del usuario</h2><ul><li>No uses la aplicación para fines ilegales, fraudulentos, que infrinjan derechos o sean dañinos.</li><li>No realices ingeniería inversa, crackees, alteres o eludas mecanismos de pago o publicidad.</li><li>No ataques, sobrecargues, automatices el abuso de, ni interfieras con la aplicación o servicios de terceros.</li><li>No copies, vendas, alquiles, sublicencies o distribuyas ninguna parte de la aplicación sin permiso.</li></ul>
       <h2>9. Propiedad intelectual</h2><p>La aplicación y su interfaz, código, gráficos, textos, nombres, marcas, sonidos, animaciones y otro contenido pertenecen a nosotros o a los titulares de derechos relevantes.</p>
-      <h2>10. Servicios de terceros</h2><p>La aplicación puede depender de Google Ads/AdMob, RevenueCat, Apple App Store, Google Play y otros servicios de terceros. Esos servicios se rigen por sus propios términos y políticas.</p>
+      <h2>10. Servicios de terceros</h2><p>La aplicación puede depender de Google Ads/AdMob, RevenueCat, Apple App Store, Apple App Store y otros servicios de terceros. Esos servicios se rigen por sus propios términos y políticas.</p>
       <h2>11. Descargo de responsabilidad</h2><p>La aplicación se proporciona "tal cual" y "según disponibilidad". No garantizamos operación ininterrumpida, libre de errores, segura o perfectamente adecuada. Los resultados son solo para referencia y no son asesoramiento profesional.</p>
       <h2>12. Limitación de responsabilidad</h2><p>En la máxima medida permitida por la ley aplicable, no somos responsables de daños indirectos, incidentales, especiales, punitivos, pérdida de datos, pérdida de beneficios o interrupción del negocio derivados del uso de la aplicación.</p>
       <h2>13. Cambios y terminación</h2><p>Podemos actualizar, suspender o discontinuar funciones debido a planificación de productos, mantenimiento, requisitos legales, políticas de plataforma o razones técnicas. Puedes dejar de usar y desinstalar la aplicación en cualquier momento.</p>
       <h2>14. Ley aplicable</h2><p>Estos Términos se rigen por las leyes aplicables al lugar de operación del desarrollador, a menos que las leyes obligatorias de protección al consumidor de tu país o región requieran lo contrario.</p>
       <h2>15. Contacto</h2><ul><li>Desarrollador: mixReality</li><li>Correo electrónico: mixmoodgarden@163.com</li></ul>
       <p class="note">Estos Términos son para información general y no constituyen asesoramiento legal.</p>
-    </section>
+    </div>
+<div class="platform-content" data-platform="android"><h1>Términos de Servicio de WhichOne</h1>
+      <p class="meta">Actualización y entrada en vigor: 8 de septiembre de 2026</p>
+<div class="notice"><p>La versión Android ofrece herramientas locales de elección cotidiana y entretenimiento y puede mostrar anuncios. No vende VIP, Plus, suscripciones ni eliminación de anuncios, ni ofrece Agent. Las funciones y condiciones de compra exclusivas de iOS no se aplican.</p></div>
+<h2>1. Aceptación</h2><p>Al descargar, instalar, acceder o usar WhichOne, aceptas estos Términos. Si no estás de acuerdo, por favor deja de usar la aplicación.</p>
 
-    <section class="lang" data-lang="fr" lang="fr">
+<h2>2. Servicio</h2><p>La versión Android ofrece herramientas locales de elección cotidiana y entretenimiento y puede mostrar anuncios. No vende VIP, Plus, suscripciones ni eliminación de anuncios, ni ofrece Agent. Las funciones y condiciones de compra exclusivas de iOS no se aplican.</p>
+<h2>3. Alcance de uso</h2><p>La aplicación es adecuada para escenarios diarios y de entretenimiento de bajo riesgo, como qué comer, a dónde ir, qué hacer, quién va primero o cómo dividir grupos. No es para decisiones financieras, médicas, legales, de inversión, seguridad, derechos personales u otras decisiones profesionales.</p>
+
+<h2>4. Aleatoriedad y entretenimiento</h2><p>La aplicación es solo para entretenimiento y referencia diaria. No predice el futuro, no promete resultados correctos u óptimos, y no incluye apuestas con dinero real, recompensas en efectivo o mecanismos de juego.</p>
+
+<h2>5. Sin cuenta</h2><p>No hay cuentas; ajustes y partidas dependen del almacenamiento del dispositivo. Los servicios publicitarios se rigen por sus propias condiciones y políticas.</p>
+<h2>6. Anuncios</h2><p>La aplicación puede mostrar anuncios de Google Ads/AdMob u otros proveedores de publicidad. No garantizamos el contenido de anuncios de terceros, páginas enlazadas, productos o servicios.</p>
+
+<h2>7. Conducta del usuario</h2><ul><li>No uses la aplicación para fines ilegales, fraudulentos, que infrinjan derechos o sean dañinos.</li><li>No realices ingeniería inversa, crackees, alteres o eludas mecanismos de pago o publicidad.</li><li>No ataques, sobrecargues, automatices el abuso de, ni interfieras con la aplicación o servicios de terceros.</li><li>No copies, vendas, alquiles, sublicencies o distribuyas ninguna parte de la aplicación sin permiso.</li></ul>
+
+<h2>8. Propiedad intelectual</h2><p>La aplicación y su interfaz, código, gráficos, textos, nombres, marcas, sonidos, animaciones y otro contenido pertenecen a nosotros o a los titulares de derechos relevantes.</p>
+
+<h2>9. Servicios de terceros</h2><p>No hay cuentas; ajustes y partidas dependen del almacenamiento del dispositivo. Los servicios publicitarios se rigen por sus propias condiciones y políticas.</p>
+<h2>10. Descargo de responsabilidad</h2><p>La aplicación se proporciona "tal cual" y "según disponibilidad". No garantizamos operación ininterrumpida, libre de errores, segura o perfectamente adecuada. Los resultados son solo para referencia y no son asesoramiento profesional.</p>
+
+<h2>11. Limitación de responsabilidad</h2><p>En la máxima medida permitida por la ley aplicable, no somos responsables de daños indirectos, incidentales, especiales, punitivos, pérdida de datos, pérdida de beneficios o interrupción del negocio derivados del uso de la aplicación.</p>
+
+<h2>12. Cambios y terminación</h2><p>Podemos actualizar, suspender o discontinuar funciones debido a planificación de productos, mantenimiento, requisitos legales, políticas de plataforma o razones técnicas. Puedes dejar de usar y desinstalar la aplicación en cualquier momento.</p>
+
+<h2>13. Ley aplicable</h2><p>Estos Términos se rigen por las leyes aplicables al lugar de operación del desarrollador, a menos que las leyes obligatorias de protección al consumidor de tu país o región requieran lo contrario.</p>
+
+<h2>14. Contacto</h2><ul><li>Desarrollador: mixReality</li><li>Correo electrónico: mixmoodgarden@163.com</li></ul>
+      <p class="note">Estos Términos son para información general y no constituyen asesoramiento legal.</p>
+
+</div>
+</section>
+
+    <section class="lang" data-lang="fr" lang="fr"><div class="platform-content active-platform" data-platform="ios">
       <h1>Conditions d'utilisation de WhichOne</h1>
-      <p class="meta">Date d'entrée en vigueur : 28 mai 2026</p>
+      <p class="meta">Mise à jour et entrée en vigueur : 8 septembre 2026</p>
       <div class="notice"><p>WhichOne ne propose pas d'inscription ni de connexion à un compte. L'application peut proposer des achats intégrés, la suppression des publicités et des publicités Google Ads/AdMob.</p></div>
       <h2>1. Acceptation</h2><p>En téléchargeant, installant, accédant à ou utilisant WhichOne, vous acceptez les présentes Conditions. Si vous n'êtes pas d'accord, veuillez cesser d'utiliser l'application.</p>
       <h2>2. Service</h2><p>L'application fournit des outils de choix, d'aide à la décision, de tirage aléatoire et de préférences. Les fonctionnalités peuvent changer avec les mises à jour, les exigences des plateformes ou les besoins opérationnels.</p>
-      <h2>3. Champ d'utilisation</h2><p>L'application convient aux situations quotidiennes et de divertissement à faible risque, par exemple choisir quoi manger, où aller, quoi faire, qui commence ou comment former des groupes. Elle n'est pas destinée aux décisions financières, médicales, juridiques, d'investissement, de sécurité, relatives aux droits personnels ou à d'autres décisions professionnelles.</p>
+
+      <div data-agent-disclosure="terms">
+      <h2>Suggestions intelligentes et services Apple</h2>
+      <p>L’assistant peut utiliser Apple Foundation Models, Private Cloud Compute (PCC), la reconnaissance vocale, MapKit et WeatherKit selon la version, le système, l’appareil, la langue et la région. Certaines fonctions nécessitent des autorisations, un réseau ou un quota disponible. Sinon, la saisie de texte, le traitement local ou des suggestions générales peuvent les remplacer. Un achat ne supprime pas les limites techniques, régionales ou de service d’Apple.</p>
+      <p>Les suggestions d’IA peuvent être erronées ou incomplètes ; lieux, horaires, distances et météo peuvent être retardés ou inexacts. Vérifiez auprès des établissements et des sources officielles de météo et de sécurité avant d’agir. Les suggestions ne constituent ni réservation, ni commande, ni garantie de sécurité, ni conseil professionnel. La navigation relève des conditions Apple Plans. Nous ne garantissons pas l’adéquation aux besoins alimentaires, allergiques ou d’accessibilité.</p>
+      <p>Vous choisissez quoi envoyer et si vous ouvrez la navigation ou lancez un jeu. Vérifiez les transcriptions et ne transmettez que les informations que vous êtes autorisé à utiliser. Consultez la politique de confidentialité pour les conversations, la position, la voix, les souvenirs et les avis. Cette section ne limite pas les droits impératifs des consommateurs.</p>
+      <p><a data-policy-platform href="whichone_privacy_policy_global.html?lang=fr">Politique de confidentialité</a></p>
+      </div>
+<h2>3. Champ d'utilisation</h2><p>L'application convient aux situations quotidiennes et de divertissement à faible risque, par exemple choisir quoi manger, où aller, quoi faire, qui commence ou comment former des groupes. Elle n'est pas destinée aux décisions financières, médicales, juridiques, d'investissement, de sécurité, relatives aux droits personnels ou à d'autres décisions professionnelles.</p>
       <h2>4. Aléatoire et divertissement</h2><p>L'application est fournie uniquement à des fins de divertissement et de référence quotidienne. Elle ne prédit pas l'avenir, ne garantit pas des résultats exacts ou optimaux et n'inclut pas de paris en argent réel, de récompenses en espèces ni de mécanismes de jeu d'argent.</p>
       <h2>5. Aucun compte</h2><p>L'application ne propose actuellement pas d'inscription ni de connexion. Les réglages, préférences et statuts d'achat peuvent dépendre du stockage local de l'appareil, des enregistrements d'achat de la boutique d'applications ou des droits RevenueCat.</p>
-      <h2>6. Achats intégrés et suppression des publicités</h2><p>L'application peut proposer des achats uniques, des abonnements ou des produits de suppression des publicités. Les détails des produits, prix, périodes de facturation, essais, renouvellements et remboursements sont régis par la fiche et les règles de l'App Store ou de Google Play.</p>
+      <h2>6. Achats intégrés et suppression des publicités</h2><p>L'application peut proposer des achats uniques, des abonnements ou des produits de suppression des publicités. Les détails des produits, prix, périodes de facturation, essais, renouvellements et remboursements sont régis par la fiche et les règles de l'App Store ou de Apple App Store.</p>
       <h2>7. Publicités</h2><p>L'application peut afficher des publicités provenant de Google Ads/AdMob ou d'autres fournisseurs publicitaires. Nous ne garantissons pas le contenu publicitaire de tiers, les pages liées, les produits ou les services.</p>
       <h2>8. Conduite de l'utilisateur</h2><ul><li>N'utilisez pas l'application à des fins illégales, frauduleuses, portant atteinte à des droits ou nuisibles.</li><li>Ne procédez pas à l'ingénierie inverse, au contournement, à la modification ou à la suppression des mécanismes de paiement ou de publicité.</li><li>N'attaquez pas, ne surchargez pas, n'automatisez pas l'abus et n'interférez pas avec l'application ou les services tiers.</li><li>Ne copiez pas, ne vendez pas, ne louez pas, ne concédez pas en sous-licence et ne distribuez aucune partie de l'application sans autorisation.</li></ul>
       <h2>9. Propriété intellectuelle</h2><p>L'application ainsi que son interface, son code, ses graphiques, textes, noms, marques, sons, animations et autres contenus nous appartiennent ou appartiennent aux titulaires de droits concernés.</p>
-      <h2>10. Services tiers</h2><p>L'application peut dépendre de Google Ads/AdMob, RevenueCat, Apple App Store, Google Play et d'autres services tiers. Ces services sont régis par leurs propres conditions et politiques.</p>
+      <h2>10. Services tiers</h2><p>L'application peut dépendre de Google Ads/AdMob, RevenueCat, Apple App Store, Apple App Store et d'autres services tiers. Ces services sont régis par leurs propres conditions et politiques.</p>
       <h2>11. Avertissement</h2><p>L'application est fournie « en l'état » et « selon disponibilité ». Nous ne garantissons pas un fonctionnement ininterrompu, exempt d'erreurs, sécurisé ou parfaitement adapté. Les résultats sont fournis à titre indicatif et ne constituent pas un conseil professionnel.</p>
       <h2>12. Limitation de responsabilité</h2><p>Dans toute la mesure permise par la loi applicable, nous ne sommes pas responsables des dommages indirects, accessoires, spéciaux, punitifs, des pertes de données, pertes de bénéfices ou interruptions d'activité résultant de l'utilisation de l'application.</p>
       <h2>13. Modifications et résiliation</h2><p>Nous pouvons mettre à jour, suspendre ou arrêter des fonctionnalités pour des raisons de planification produit, de maintenance, d'exigences légales, de politiques de plateforme ou de raisons techniques. Vous pouvez cesser d'utiliser et désinstaller l'application à tout moment.</p>
       <h2>14. Droit applicable</h2><p>Les présentes Conditions sont régies par les lois applicables au lieu d'exploitation du développeur, sauf si les lois impératives de protection des consommateurs de votre pays ou région exigent autrement.</p>
       <h2>15. Contact</h2><ul><li>Développeur : mixReality</li><li>E-mail : mixmoodgarden@163.com</li></ul>
       <p class="note">Ces Conditions sont fournies à titre d'information générale et ne constituent pas un avis juridique.</p>
-    </section>
+    </div>
+<div class="platform-content" data-platform="android"><h1>Conditions d'utilisation de WhichOne</h1>
+      <p class="meta">Mise à jour et entrée en vigueur : 8 septembre 2026</p>
+<div class="notice"><p>La version Android propose des outils locaux de choix quotidiens et de divertissement et peut afficher des publicités. Elle ne vend ni VIP, Plus, abonnements ou suppression des publicités, et ne propose pas Agent. Les fonctions et conditions d’achat propres à iOS ne s’appliquent pas.</p></div>
+<h2>1. Acceptation</h2><p>En téléchargeant, installant, accédant à ou utilisant WhichOne, vous acceptez les présentes Conditions. Si vous n'êtes pas d'accord, veuillez cesser d'utiliser l'application.</p>
 
-    <section class="lang" data-lang="pt" lang="pt">
+<h2>2. Service</h2><p>La version Android propose des outils locaux de choix quotidiens et de divertissement et peut afficher des publicités. Elle ne vend ni VIP, Plus, abonnements ou suppression des publicités, et ne propose pas Agent. Les fonctions et conditions d’achat propres à iOS ne s’appliquent pas.</p>
+<h2>3. Champ d'utilisation</h2><p>L'application convient aux situations quotidiennes et de divertissement à faible risque, par exemple choisir quoi manger, où aller, quoi faire, qui commence ou comment former des groupes. Elle n'est pas destinée aux décisions financières, médicales, juridiques, d'investissement, de sécurité, relatives aux droits personnels ou à d'autres décisions professionnelles.</p>
+
+<h2>4. Aléatoire et divertissement</h2><p>L'application est fournie uniquement à des fins de divertissement et de référence quotidienne. Elle ne prédit pas l'avenir, ne garantit pas des résultats exacts ou optimaux et n'inclut pas de paris en argent réel, de récompenses en espèces ni de mécanismes de jeu d'argent.</p>
+
+<h2>5. Aucun compte</h2><p>Il n’y a pas de compte ; réglages et parties dépendent du stockage de l’appareil. Les services publicitaires ont leurs propres conditions et politiques.</p>
+<h2>6. Publicités</h2><p>L'application peut afficher des publicités provenant de Google Ads/AdMob ou d'autres fournisseurs publicitaires. Nous ne garantissons pas le contenu publicitaire de tiers, les pages liées, les produits ou les services.</p>
+
+<h2>7. Conduite de l'utilisateur</h2><ul><li>N'utilisez pas l'application à des fins illégales, frauduleuses, portant atteinte à des droits ou nuisibles.</li><li>Ne procédez pas à l'ingénierie inverse, au contournement, à la modification ou à la suppression des mécanismes de paiement ou de publicité.</li><li>N'attaquez pas, ne surchargez pas, n'automatisez pas l'abus et n'interférez pas avec l'application ou les services tiers.</li><li>Ne copiez pas, ne vendez pas, ne louez pas, ne concédez pas en sous-licence et ne distribuez aucune partie de l'application sans autorisation.</li></ul>
+
+<h2>8. Propriété intellectuelle</h2><p>L'application ainsi que son interface, son code, ses graphiques, textes, noms, marques, sons, animations et autres contenus nous appartiennent ou appartiennent aux titulaires de droits concernés.</p>
+
+<h2>9. Services tiers</h2><p>Il n’y a pas de compte ; réglages et parties dépendent du stockage de l’appareil. Les services publicitaires ont leurs propres conditions et politiques.</p>
+<h2>10. Avertissement</h2><p>L'application est fournie « en l'état » et « selon disponibilité ». Nous ne garantissons pas un fonctionnement ininterrompu, exempt d'erreurs, sécurisé ou parfaitement adapté. Les résultats sont fournis à titre indicatif et ne constituent pas un conseil professionnel.</p>
+
+<h2>11. Limitation de responsabilité</h2><p>Dans toute la mesure permise par la loi applicable, nous ne sommes pas responsables des dommages indirects, accessoires, spéciaux, punitifs, des pertes de données, pertes de bénéfices ou interruptions d'activité résultant de l'utilisation de l'application.</p>
+
+<h2>12. Modifications et résiliation</h2><p>Nous pouvons mettre à jour, suspendre ou arrêter des fonctionnalités pour des raisons de planification produit, de maintenance, d'exigences légales, de politiques de plateforme ou de raisons techniques. Vous pouvez cesser d'utiliser et désinstaller l'application à tout moment.</p>
+
+<h2>13. Droit applicable</h2><p>Les présentes Conditions sont régies par les lois applicables au lieu d'exploitation du développeur, sauf si les lois impératives de protection des consommateurs de votre pays ou région exigent autrement.</p>
+
+<h2>14. Contact</h2><ul><li>Développeur : mixReality</li><li>E-mail : mixmoodgarden@163.com</li></ul>
+      <p class="note">Ces Conditions sont fournies à titre d'information générale et ne constituent pas un avis juridique.</p>
+
+</div>
+</section>
+
+    <section class="lang" data-lang="pt" lang="pt"><div class="platform-content active-platform" data-platform="ios">
       <h1>Termos de Serviço do WhichOne</h1>
-      <p class="meta">Data de vigência: 28 de maio de 2026</p>
+      <p class="meta">Atualização e entrada em vigor: 8 de setembro de 2026</p>
       <div class="notice"><p>O WhichOne não oferece registro nem login de conta. O aplicativo pode oferecer compras no app, remoção de anúncios e publicidade do Google Ads/AdMob.</p></div>
       <h2>1. Aceitação</h2><p>Ao baixar, instalar, acessar ou usar o WhichOne, você concorda com estes Termos. Se não concordar, pare de usar o aplicativo.</p>
       <h2>2. Serviço</h2><p>O aplicativo fornece ferramentas de escolha, auxílio à decisão, aleatorização e preferências. Os recursos podem mudar com atualizações, requisitos das plataformas ou necessidades operacionais.</p>
-      <h2>3. Escopo de uso</h2><p>O aplicativo é adequado para situações cotidianas e de entretenimento de baixo risco, como escolher o que comer, aonde ir, o que fazer, quem começa ou como dividir grupos. Ele não se destina a decisões financeiras, médicas, jurídicas, de investimento, segurança, direitos pessoais ou outras decisões profissionais.</p>
+
+      <div data-agent-disclosure="terms">
+      <h2>Sugestões inteligentes e serviços Apple</h2>
+      <p>O assistente pode utilizar Apple Foundation Models, Private Cloud Compute (PCC), reconhecimento de voz, MapKit e WeatherKit conforme a versão, sistema, dispositivo, idioma e região. Algumas funções exigem permissões, rede ou quota disponível. Caso contrário, podem ser substituídas por texto, processamento local ou sugestões gerais. O pagamento não remove os limites técnicos, regionais ou de serviço da Apple.</p>
+      <p>As sugestões de IA podem conter erros ou omissões; locais, horários, distâncias e meteorologia podem estar atrasados ou incorretos. Confirme com os estabelecimentos e fontes oficiais de meteorologia e segurança antes de agir. As sugestões não são reservas, encomendas, garantias de segurança ou aconselhamento profissional. A navegação rege-se pelos termos do Apple Maps. Não garantimos adequação a necessidades alimentares, alergias ou acessibilidade.</p>
+      <p>Escolhe o que enviar e se abre a navegação ou inicia um jogo. Reveja as transcrições e envie apenas informações que tem direito a usar. Consulte a Política de Privacidade sobre conversas, localização, voz, memórias e avaliações. Esta secção não limita os direitos imperativos dos consumidores.</p>
+      <p><a data-policy-platform href="whichone_privacy_policy_global.html?lang=pt">Política de Privacidade</a></p>
+      </div>
+<h2>3. Escopo de uso</h2><p>O aplicativo é adequado para situações cotidianas e de entretenimento de baixo risco, como escolher o que comer, aonde ir, o que fazer, quem começa ou como dividir grupos. Ele não se destina a decisões financeiras, médicas, jurídicas, de investimento, segurança, direitos pessoais ou outras decisões profissionais.</p>
       <h2>4. Aleatoriedade e entretenimento</h2><p>O aplicativo é fornecido apenas para entretenimento e referência cotidiana. Ele não prevê o futuro, não promete resultados corretos ou ideais e não inclui apostas com dinheiro real, recompensas em dinheiro nem mecanismos de jogos de azar.</p>
       <h2>5. Sem conta</h2><p>Atualmente, o aplicativo não possui registro nem login de conta. Configurações, preferências e status de compra podem depender do armazenamento local do dispositivo, registros de compra da loja de aplicativos ou direitos do RevenueCat.</p>
-      <h2>6. Compras no app e remoção de anúncios</h2><p>O aplicativo pode oferecer compras únicas, assinaturas ou produtos de remoção de anúncios. Detalhes do produto, preços, períodos de cobrança, testes, renovações e reembolsos são regidos pela listagem e pelas regras da App Store ou do Google Play.</p>
+      <h2>6. Compras no app e remoção de anúncios</h2><p>O aplicativo pode oferecer compras únicas, assinaturas ou produtos de remoção de anúncios. Detalhes do produto, preços, períodos de cobrança, testes, renovações e reembolsos são regidos pela listagem e pelas regras da App Store ou do Apple App Store.</p>
       <h2>7. Anúncios</h2><p>O aplicativo pode exibir anúncios do Google Ads/AdMob ou de outros provedores de publicidade. Não garantimos conteúdo de anúncios de terceiros, páginas vinculadas, produtos ou serviços.</p>
       <h2>8. Conduta do usuário</h2><ul><li>Não use o aplicativo para fins ilegais, fraudulentos, infratores ou prejudiciais.</li><li>Não faça engenharia reversa, desbloqueio, adulteração nem contorne mecanismos de pagamento ou publicidade.</li><li>Não ataque, sobrecarregue, automatize abuso nem interfira no aplicativo ou em serviços de terceiros.</li><li>Não copie, venda, alugue, sublicencie ou distribua qualquer parte do aplicativo sem permissão.</li></ul>
       <h2>9. Propriedade intelectual</h2><p>O aplicativo e sua interface, código, gráficos, textos, nomes, marcas, sons, animações e outros conteúdos pertencem a nós ou aos respectivos titulares de direitos.</p>
-      <h2>10. Serviços de terceiros</h2><p>O aplicativo pode depender do Google Ads/AdMob, RevenueCat, Apple App Store, Google Play e outros serviços de terceiros. Esses serviços são regidos por seus próprios termos e políticas.</p>
+      <h2>10. Serviços de terceiros</h2><p>O aplicativo pode depender do Google Ads/AdMob, RevenueCat, Apple App Store, Apple App Store e outros serviços de terceiros. Esses serviços são regidos por seus próprios termos e políticas.</p>
       <h2>11. Isenção de garantias</h2><p>O aplicativo é fornecido "no estado em que se encontra" e "conforme disponível". Não garantimos operação ininterrupta, sem erros, segura ou perfeitamente adequada. Os resultados são apenas para referência e não constituem aconselhamento profissional.</p>
       <h2>12. Limitação de responsabilidade</h2><p>Na máxima medida permitida pela lei aplicável, não somos responsáveis por danos indiretos, incidentais, especiais, punitivos, perda de dados, perda de lucros ou interrupção de negócios decorrentes do uso do aplicativo.</p>
       <h2>13. Alterações e encerramento</h2><p>Podemos atualizar, suspender ou descontinuar recursos devido a planejamento de produto, manutenção, requisitos legais, políticas de plataforma ou razões técnicas. Você pode parar de usar e desinstalar o aplicativo a qualquer momento.</p>
       <h2>14. Lei aplicável</h2><p>Estes Termos são regidos pelas leis aplicáveis ao local de operação do desenvolvedor, salvo se leis obrigatórias de proteção ao consumidor em seu país ou região exigirem o contrário.</p>
       <h2>15. Contato</h2><ul><li>Desenvolvedor: mixReality</li><li>E-mail: mixmoodgarden@163.com</li></ul>
       <p class="note">Estes Termos são fornecidos para informação geral e não constituem aconselhamento jurídico.</p>
-    </section>
+    </div>
+<div class="platform-content" data-platform="android"><h1>Termos de Serviço do WhichOne</h1>
+      <p class="meta">Atualização e entrada em vigor: 8 de setembro de 2026</p>
+<div class="notice"><p>A versão Android oferece ferramentas locais de escolhas diárias e entretenimento e pode mostrar anúncios. Não vende VIP, Plus, assinaturas ou remoção de anúncios e não oferece Agent. As funções e condições de compra exclusivas de iOS não se aplicam.</p></div>
+<h2>1. Aceitação</h2><p>Ao baixar, instalar, acessar ou usar o WhichOne, você concorda com estes Termos. Se não concordar, pare de usar o aplicativo.</p>
+
+<h2>2. Serviço</h2><p>A versão Android oferece ferramentas locais de escolhas diárias e entretenimento e pode mostrar anúncios. Não vende VIP, Plus, assinaturas ou remoção de anúncios e não oferece Agent. As funções e condições de compra exclusivas de iOS não se aplicam.</p>
+<h2>3. Escopo de uso</h2><p>O aplicativo é adequado para situações cotidianas e de entretenimento de baixo risco, como escolher o que comer, aonde ir, o que fazer, quem começa ou como dividir grupos. Ele não se destina a decisões financeiras, médicas, jurídicas, de investimento, segurança, direitos pessoais ou outras decisões profissionais.</p>
+
+<h2>4. Aleatoriedade e entretenimento</h2><p>O aplicativo é fornecido apenas para entretenimento e referência cotidiana. Ele não prevê o futuro, não promete resultados corretos ou ideais e não inclui apostas com dinheiro real, recompensas em dinheiro nem mecanismos de jogos de azar.</p>
+
+<h2>5. Sem conta</h2><p>Não existem contas; configurações e jogos dependem do armazenamento do dispositivo. Os serviços publicitários têm termos e políticas próprios.</p>
+<h2>6. Anúncios</h2><p>O aplicativo pode exibir anúncios do Google Ads/AdMob ou de outros provedores de publicidade. Não garantimos conteúdo de anúncios de terceiros, páginas vinculadas, produtos ou serviços.</p>
+
+<h2>7. Conduta do usuário</h2><ul><li>Não use o aplicativo para fins ilegais, fraudulentos, infratores ou prejudiciais.</li><li>Não faça engenharia reversa, desbloqueio, adulteração nem contorne mecanismos de pagamento ou publicidade.</li><li>Não ataque, sobrecarregue, automatize abuso nem interfira no aplicativo ou em serviços de terceiros.</li><li>Não copie, venda, alugue, sublicencie ou distribua qualquer parte do aplicativo sem permissão.</li></ul>
+
+<h2>8. Propriedade intelectual</h2><p>O aplicativo e sua interface, código, gráficos, textos, nomes, marcas, sons, animações e outros conteúdos pertencem a nós ou aos respectivos titulares de direitos.</p>
+
+<h2>9. Serviços de terceiros</h2><p>Não existem contas; configurações e jogos dependem do armazenamento do dispositivo. Os serviços publicitários têm termos e políticas próprios.</p>
+<h2>10. Isenção de garantias</h2><p>O aplicativo é fornecido "no estado em que se encontra" e "conforme disponível". Não garantimos operação ininterrupta, sem erros, segura ou perfeitamente adequada. Os resultados são apenas para referência e não constituem aconselhamento profissional.</p>
+
+<h2>11. Limitação de responsabilidade</h2><p>Na máxima medida permitida pela lei aplicável, não somos responsáveis por danos indiretos, incidentais, especiais, punitivos, perda de dados, perda de lucros ou interrupção de negócios decorrentes do uso do aplicativo.</p>
+
+<h2>12. Alterações e encerramento</h2><p>Podemos atualizar, suspender ou descontinuar recursos devido a planejamento de produto, manutenção, requisitos legais, políticas de plataforma ou razões técnicas. Você pode parar de usar e desinstalar o aplicativo a qualquer momento.</p>
+
+<h2>13. Lei aplicável</h2><p>Estes Termos são regidos pelas leis aplicáveis ao local de operação do desenvolvedor, salvo se leis obrigatórias de proteção ao consumidor em seu país ou região exigirem o contrário.</p>
+
+<h2>14. Contato</h2><ul><li>Desenvolvedor: mixReality</li><li>E-mail: mixmoodgarden@163.com</li></ul>
+      <p class="note">Estes Termos são fornecidos para informação geral e não constituem aconselhamento jurídico.</p>
+
+</div>
+</section>
   </main>
   <script>
     const selector = document.getElementById('languageSelect');
     const sections = Array.from(document.querySelectorAll('.lang'));
     function setLanguage(value) {
-      const next = selector.querySelector(`option[value="${value}"]`) ? value : 'en';
+      const next = Array.from(selector.options).some(option => option.value === value) ? value : 'en';
       selector.value = next;
       sections.forEach((section) => section.classList.toggle('active', section.dataset.lang === next));
       document.documentElement.lang = next === 'zh-Hans' ? 'zh-CN' : next;
     }
     window.setWhichOneLanguage = setLanguage;
     selector.addEventListener('change', (event) => setLanguage(event.target.value));
-    setLanguage('en');
+    setLanguage(new URLSearchParams(window.location.search).get('lang') || 'en');
+  </script>
+
+  <script>
+    const platformSelector = document.getElementById('platformSelect');
+    const platformSections = Array.from(document.querySelectorAll('.platform-content'));
+    function setPlatform(value, locked = false) {
+      const allowed = Array.from(platformSelector.options).map(option => option.value);
+      const next = allowed.includes(value) ? value : 'ios';
+      platformSelector.value = next;
+      platformSelector.disabled = locked;
+      platformSections.forEach(section => section.classList.toggle('active-platform', section.dataset.platform === next));
+      document.documentElement.dataset.platform = next;
+      document.querySelectorAll('a[data-policy-platform]').forEach(link => {
+        const url = new URL(link.getAttribute('href'), window.location.href);
+        url.searchParams.set('platform', next);
+        link.setAttribute('href', url.href);
+      });
+    }
+    window.setWhichOnePlatform = setPlatform;
+    platformSelector.addEventListener('change', event => setPlatform(event.target.value));
+    const deviceAgent = navigator.userAgent || '';
+    const detectedPlatform = /HarmonyOS|OpenHarmony/i.test(deviceAgent) ? 'harmonyos' : /Android/i.test(deviceAgent) ? 'android' : 'ios';
+    setPlatform(new URLSearchParams(window.location.search).get('platform') || detectedPlatform);
   </script>
 </body>
 </html>

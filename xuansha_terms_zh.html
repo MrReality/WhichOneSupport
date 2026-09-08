@@ -17,12 +17,18 @@
     .meta, .note { color: #667085; }
     .notice { margin: 24px 0; padding: 16px 18px; background: #eaf1ff; border: 1px solid #c7d7fe; border-radius: 8px; }
     @media (max-width: 640px) { main { width: 100%; margin: 10px 0; padding: 22px 18px; } h1 { font-size: 24px; } }
+      .platform-content { display: none; }
+    .platform-content.active-platform { display: block; }
+    .platform-picker { margin-bottom: 16px; }
+    #platformSelect { padding: 8px 10px; max-width: 100%; font: inherit; }
   </style>
 </head>
 <body>
   <main>
+<div class="platform-picker"><label for="platformSelect">平台 / Platform </label><select id="platformSelect"><option value="ios">iOS</option><option value="android">Android</option><option value="harmonyos">HarmonyOS / 鸿蒙</option></select></div>
+<div class="platform-content active-platform" data-platform="ios">
     <h1>选啥服务条款</h1>
-    <p class="meta">生效日期：2026 年 5 月 28 日</p>
+    <p class="meta">更新及生效日期：2026 年 9 月 8 日</p>
     <div class="notice">
       <p>本应用不提供账号注册或登录功能，可能提供应用内购买、去广告功能，并可能展示穿山甲广告。</p>
     </div>
@@ -33,7 +39,15 @@
     <h2>2. 服务内容</h2>
     <p>本应用提供与选择、决策辅助、随机或偏好相关的工具体验。具体功能可能会根据版本更新、平台要求或运营安排进行调整。</p>
 
-    <h2>3. 用途边界</h2>
+
+      <div data-agent-disclosure="terms">
+      <h2>智能建议与 Apple 服务</h2>
+      <p>智能助手可能使用 Apple Foundation Models、Private Cloud Compute（PCC）、语音识别、MapKit 和 WeatherKit，具体取决于应用版本、系统、设备、语言及地区支持。部分能力需要权限、网络连接或可用的服务额度；不可用时，应用可能提供文字输入、本机处理或通用建议。付费权益不解除 Apple 的技术、地区或服务限制。</p>
+      <p>AI 生成的建议可能存在错误或遗漏；地点资料、营业时间、距离和天气可能延迟或不准确。行动前请核实商家信息以及官方天气、安全提示。建议不构成预订、下单、安全保证或专业意见；打开导航后适用 Apple 地图的服务条款。我们不保证推荐地点符合你的饮食、过敏或无障碍需求。</p>
+      <p>你自行决定发送哪些文字、是否打开导航或开始游戏；发送前请检查语音转写，并仅提交你有权使用的信息。对话、位置、语音、记忆及反馈的处理详见《隐私政策》。本节不限制法律规定的消费者权利。</p>
+      <p><a data-policy-platform href="xuansha_privacy_policy_zh.html">隐私政策</a></p>
+      </div>
+<h2>3. 用途边界</h2>
     <p>本应用适合用于“吃什么、去哪儿、做什么、谁先来、如何分组”等低风险日常选择和娱乐情境。本应用不应用于金融、医疗、法律、投资、安全、人身权益或其他需要专业判断的重大决策。对于专业或高风险事项，请咨询具备相应资质的专业人士。</p>
 
     <h2>4. 随机与娱乐</h2>
@@ -90,6 +104,158 @@
       <li>联系邮箱：liuruzheng@moodgarden.cn</li>
     </ul>
     <p class="note">提示：本条款用于一般信息展示，不构成正式法律意见。发布前建议结合应用商店后台信息、SDK 实际接入情况和中国境内法律法规进行审核。</p>
-  </main>
+  </div>
+<div class="platform-content" data-platform="android"><h1>选啥服务条款</h1>
+    <p class="meta">更新及生效日期：2026 年 9 月 8 日</p>
+<div class="notice"><p>Android 版本提供本地日常选择及娱乐工具，并可能展示广告；不销售 VIP、Plus、订阅或去广告权益，不提供 Agent 能力。iOS 专属功能及购买条款不适用于本版本。</p></div>
+<h2>1. 接受条款</h2>
+    <p>当你点击“同意并继续”时，表示你已阅读、理解并同意受本服务条款约束。如果你暂不同意，可以选择“仅使用基本功能”，继续使用不依赖广告、统计和性能监控 SDK 的本地基础功能。</p>
+
+
+<h2>2. 服务内容</h2><p>Android 版本提供本地日常选择及娱乐工具，并可能展示广告；不销售 VIP、Plus、订阅或去广告权益，不提供 Agent 能力。iOS 专属功能及购买条款不适用于本版本。</p>
+<h2>3. 用途边界</h2>
+    <p>本应用适合用于“吃什么、去哪儿、做什么、谁先来、如何分组”等低风险日常选择和娱乐情境。本应用不应用于金融、医疗、法律、投资、安全、人身权益或其他需要专业判断的重大决策。对于专业或高风险事项，请咨询具备相应资质的专业人士。</p>
+
+
+<h2>4. 随机与娱乐</h2>
+    <p>本应用的随机、选择或决策辅助功能仅用于娱乐和日常参考。我们不承诺预测未来，不保证结果正确、最佳或适合你的具体情况。本应用不包含真钱下注、现金奖励或博彩机制。</p>
+
+
+<h2>5. 无账号使用</h2><p>本应用无账号系统，本地设置及游戏记录依赖设备存储。广告服务适用其自身服务条款和隐私政策。</p>
+<h2>6. 广告</h2>
+    <p>本应用可能展示由穿山甲广告 SDK 或其他广告服务提供的广告。广告内容由广告服务或广告主提供，我们会尽力遵守平台政策，但不对第三方广告内容、链接页面、商品或服务作出保证。</p>
+
+
+<h2>7. 用户行为规范</h2>
+    <p>你同意不会进行以下行为：</p>
+    <ul>
+      <li>以违法、欺诈、侵权或损害他人权益的方式使用本应用。</li>
+      <li>反向工程、破解、篡改、绕过付费或广告机制，或干扰本应用正常运行。</li>
+      <li>使用自动化工具、恶意脚本或其他方式攻击、滥用本应用或第三方服务。</li>
+      <li>复制、出售、出租、再授权或未经许可传播本应用的任何部分。</li>
+    </ul>
+
+
+<h2>8. 知识产权</h2>
+    <p>本应用及其界面、代码、图形、文本、名称、标识、音效、动画和其他内容的知识产权归我们或相关权利人所有。除法律允许或我们明确授权外，你不得擅自复制、修改、分发、展示、出售或制作衍生作品。</p>
+
+
+<h2>9. 第三方服务与链接</h2><p>本应用无账号系统，本地设置及游戏记录依赖设备存储。广告服务适用其自身服务条款和隐私政策。</p>
+<h2>10. 免责声明</h2>
+    <p>本应用按“现状”和“可用”基础提供。我们不保证本应用一定不间断、无错误、完全安全，或一定满足你的全部需求。本应用提供的选择或决策辅助结果仅供参考，不构成法律、医疗、财务、投资或其他专业建议。</p>
+
+
+<h2>11. 责任限制</h2>
+    <p>在适用法律允许的最大范围内，对于因使用或无法使用本应用产生的间接损失、附带损失、特殊损失、惩罚性损害、数据丢失、利润损失或业务中断，我们不承担责任。若法律不允许完全排除责任，我们的责任以法律允许的最低限度为准。</p>
+
+
+<h2>12. 服务变更、中断与终止</h2>
+    <p>我们可能因产品规划、维护、技术原因、法律法规或平台政策变化，对本应用功能进行更新、暂停或终止。你也可以随时停止使用并卸载本应用。</p>
+
+
+<h2>13. 适用法律与争议解决</h2>
+    <p>本条款的订立、效力、履行、解释及争议解决均适用中国法律。因本条款或本应用产生的任何争议，双方应先友好协商；协商不成的，提交中国有管辖权的人民法院解决。</p>
+
+
+<h2>14. 条款更新</h2>
+    <p>我们可能不时更新本服务条款。更新后的条款会在本页面发布，并以页面顶部的生效日期为准。若你在条款更新后继续使用本应用，即视为接受更新后的条款。</p>
+
+
+<h2>15. 联系我们</h2>
+    <ul>
+      <li>开发者/公司名称：北京一刻充沛科技有限公司</li>
+      <li>联系邮箱：liuruzheng@moodgarden.cn</li>
+    </ul>
+    <p class="note">提示：本条款用于一般信息展示，不构成正式法律意见。发布前建议结合应用商店后台信息、SDK 实际接入情况和中国境内法律法规进行审核。</p>
+
+</div>
+<div class="platform-content" data-platform="harmonyos"><h1>选啥服务条款</h1>
+    <p class="meta">更新及生效日期：2026 年 9 月 8 日</p>
+<div class="notice"><p>HarmonyOS／鸿蒙 版本提供本地日常选择及娱乐工具，并可能展示广告；不销售 VIP、Plus、订阅或去广告权益，不提供 Agent 能力。iOS 专属功能及购买条款不适用于本版本。</p></div>
+<h2>1. 接受条款</h2>
+    <p>当你点击“同意并继续”时，表示你已阅读、理解并同意受本服务条款约束。如果你暂不同意，可以选择“仅使用基本功能”，继续使用不依赖广告、统计和性能监控 SDK 的本地基础功能。</p>
+
+
+<h2>2. 服务内容</h2><p>HarmonyOS／鸿蒙 版本提供本地日常选择及娱乐工具，并可能展示广告；不销售 VIP、Plus、订阅或去广告权益，不提供 Agent 能力。iOS 专属功能及购买条款不适用于本版本。</p>
+<h2>3. 用途边界</h2>
+    <p>本应用适合用于“吃什么、去哪儿、做什么、谁先来、如何分组”等低风险日常选择和娱乐情境。本应用不应用于金融、医疗、法律、投资、安全、人身权益或其他需要专业判断的重大决策。对于专业或高风险事项，请咨询具备相应资质的专业人士。</p>
+
+
+<h2>4. 随机与娱乐</h2>
+    <p>本应用的随机、选择或决策辅助功能仅用于娱乐和日常参考。我们不承诺预测未来，不保证结果正确、最佳或适合你的具体情况。本应用不包含真钱下注、现金奖励或博彩机制。</p>
+
+
+<h2>5. 无账号使用</h2><p>本应用无账号系统，本地设置及游戏记录依赖设备存储。广告服务适用其自身服务条款和隐私政策。</p>
+<h2>6. 广告</h2>
+    <p>本应用可能展示由穿山甲广告 SDK 或其他广告服务提供的广告。广告内容由广告服务或广告主提供，我们会尽力遵守平台政策，但不对第三方广告内容、链接页面、商品或服务作出保证。</p>
+
+
+<h2>7. 用户行为规范</h2>
+    <p>你同意不会进行以下行为：</p>
+    <ul>
+      <li>以违法、欺诈、侵权或损害他人权益的方式使用本应用。</li>
+      <li>反向工程、破解、篡改、绕过付费或广告机制，或干扰本应用正常运行。</li>
+      <li>使用自动化工具、恶意脚本或其他方式攻击、滥用本应用或第三方服务。</li>
+      <li>复制、出售、出租、再授权或未经许可传播本应用的任何部分。</li>
+    </ul>
+
+
+<h2>8. 知识产权</h2>
+    <p>本应用及其界面、代码、图形、文本、名称、标识、音效、动画和其他内容的知识产权归我们或相关权利人所有。除法律允许或我们明确授权外，你不得擅自复制、修改、分发、展示、出售或制作衍生作品。</p>
+
+
+<h2>9. 第三方服务与链接</h2><p>本应用无账号系统，本地设置及游戏记录依赖设备存储。广告服务适用其自身服务条款和隐私政策。</p>
+<h2>10. 免责声明</h2>
+    <p>本应用按“现状”和“可用”基础提供。我们不保证本应用一定不间断、无错误、完全安全，或一定满足你的全部需求。本应用提供的选择或决策辅助结果仅供参考，不构成法律、医疗、财务、投资或其他专业建议。</p>
+
+
+<h2>11. 责任限制</h2>
+    <p>在适用法律允许的最大范围内，对于因使用或无法使用本应用产生的间接损失、附带损失、特殊损失、惩罚性损害、数据丢失、利润损失或业务中断，我们不承担责任。若法律不允许完全排除责任，我们的责任以法律允许的最低限度为准。</p>
+
+
+<h2>12. 服务变更、中断与终止</h2>
+    <p>我们可能因产品规划、维护、技术原因、法律法规或平台政策变化，对本应用功能进行更新、暂停或终止。你也可以随时停止使用并卸载本应用。</p>
+
+
+<h2>13. 适用法律与争议解决</h2>
+    <p>本条款的订立、效力、履行、解释及争议解决均适用中国法律。因本条款或本应用产生的任何争议，双方应先友好协商；协商不成的，提交中国有管辖权的人民法院解决。</p>
+
+
+<h2>14. 条款更新</h2>
+    <p>我们可能不时更新本服务条款。更新后的条款会在本页面发布，并以页面顶部的生效日期为准。若你在条款更新后继续使用本应用，即视为接受更新后的条款。</p>
+
+
+<h2>15. 联系我们</h2>
+    <ul>
+      <li>开发者/公司名称：北京一刻充沛科技有限公司</li>
+      <li>联系邮箱：liuruzheng@moodgarden.cn</li>
+    </ul>
+    <p class="note">提示：本条款用于一般信息展示，不构成正式法律意见。发布前建议结合应用商店后台信息、SDK 实际接入情况和中国境内法律法规进行审核。</p>
+
+</div>
+</main>
+
+  <script>
+    const platformSelector = document.getElementById('platformSelect');
+    const platformSections = Array.from(document.querySelectorAll('.platform-content'));
+    function setPlatform(value, locked = false) {
+      const allowed = Array.from(platformSelector.options).map(option => option.value);
+      const next = allowed.includes(value) ? value : 'ios';
+      platformSelector.value = next;
+      platformSelector.disabled = locked;
+      platformSections.forEach(section => section.classList.toggle('active-platform', section.dataset.platform === next));
+      document.documentElement.dataset.platform = next;
+      document.querySelectorAll('a[data-policy-platform]').forEach(link => {
+        const url = new URL(link.getAttribute('href'), window.location.href);
+        url.searchParams.set('platform', next);
+        link.setAttribute('href', url.href);
+      });
+    }
+    window.setWhichOnePlatform = setPlatform;
+    platformSelector.addEventListener('change', event => setPlatform(event.target.value));
+    const deviceAgent = navigator.userAgent || '';
+    const detectedPlatform = /HarmonyOS|OpenHarmony/i.test(deviceAgent) ? 'harmonyos' : /Android/i.test(deviceAgent) ? 'android' : 'ios';
+    setPlatform(new URLSearchParams(window.location.search).get('platform') || detectedPlatform);
+  </script>
 </body>
 </html>
